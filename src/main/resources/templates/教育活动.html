@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 改变浏览器logo -->
+    <link rel="icon" href="/images/馆徽.png" type="image/png"> <!-- 改为绝对路径 -->
+    <title>新四军军部旧址纪念馆</title>
+    <link rel="stylesheet" href="/css/教育活动/教育活动.css"> <!-- 改为绝对路径 -->
+
+    <!-- 合并重复的 <head> 标签内容 -->
+    <script>
+        function switchPage(pageId, section) {
+            // 根据section选择隐藏education-top或education-foot中的所有界面
+            var topPages = document.querySelectorAll('.' + section + ' .page');
+            for (var i = 0; i < topPages.length; i++) {
+                topPages[i].style.display = 'none';
+            }
+            // 显示目标页面
+            document.getElementById(pageId).style.display = 'block';
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var texts = document.querySelectorAll('.text');
+            texts.forEach(function (text) {
+                text.addEventListener('click', function () {
+                    var pageId = this.getAttribute('data-page-id');
+                    var section = this.closest('.container1-top') ? 'education-top' : 'education-foot';
+                    if (pageId) {
+                        switchPage(pageId, section);
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        // 等待DOM加载完成
+        document.addEventListener('DOMContentLoaded', function () {
+            // 获取所有的文本元素
+            var texts = document.querySelectorAll('.text');
+
+            // 初始化文本状态
+            texts.forEach(function (text) {
+                text.classList.remove('clicked');
+            });
+
+            texts.forEach(function (text) {
+                // 鼠标悬浮时添加hovered类
+                text.addEventListener('mouseover', function () {
+                    this.classList.add('hovered');
+                });
+                // 鼠标离开时移除hovered类
+                text.addEventListener('mouseout', function () {
+                    this.classList.remove('hovered');
+                });
+                // 点击事件
+                text.addEventListener('click', function () {
+                    // 重置所有文本的clicked类
+                    texts.forEach(function (item) {
+                        if (item !== this) {
+                            item.classList.remove('clicked');
+                        }
+                    }.bind(this));
+
+                    // 给被点击的文本添加clicked类
+                    this.classList.toggle('clicked');
+                });
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 获取所有的页面元素
+            var pages = document.querySelectorAll('.page');
+
+            pages.forEach(function (page) {
+                const timelineWrapper = page.querySelector('.timeline-wrapper');
+                let scrollDirection = null;
+                let scrollRequestId;
+
+                function scroll() {
+                    const scrollAmount = 2; // 每次滚动的像素值
+                    if (scrollDirection === 'left') {
+                        timelineWrapper.scrollLeft -= scrollAmount;
+                    } else if (scrollDirection === 'right') {
+                        timelineWrapper.scrollLeft += scrollAmount;
+                    }
+                    scrollRequestId = requestAnimationFrame(scroll); // 请求下一个动画帧
+                }
+
+                timelineWrapper.addEventListener('mousemove', function (event) {
+                    const wrapperWidth = timelineWrapper.offsetWidth;
+                    const mouseX = event.clientX - timelineWrapper.getBoundingClientRect().left;
+
+                    if (mouseX < wrapperWidth / 3) {
+                        scrollDirection = 'left'; // 鼠标在左边，开始向左滚动
+                        if (!scrollRequestId) scroll(); // 开始滚动
+                    } else if (mouseX > (wrapperWidth * 2) / 3) {
+                        scrollDirection = 'right'; // 鼠标在右边，开始向右滚动
+                        if (!scrollRequestId) scroll(); // 开始滚动
+                    } else {
+                        scrollDirection = null; // 停止滚动
+                        cancelAnimationFrame(scrollRequestId); // 取消滚动请求
+                        scrollRequestId = null;
+                    }
+                });
+
+                timelineWrapper.addEventListener('mouseleave', function () {
+                    scrollDirection = null; // 停止滚动
+                    cancelAnimationFrame(scrollRequestId); // 取消滚动请求
+                    scrollRequestId = null;
+                });
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var imageLink = document.querySelector('.image-link');
+            var detailsPage = document.querySelector('.details-page');
+            var closeButton = document.querySelector('.close-button');
+
+            imageLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                detailsPage.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // 禁止主页面滚动
+            });
+
+            closeButton.addEventListener('click', function () {
+                detailsPage.style.display = 'none';
+                document.body.style.overflow = ''; // 重置主页面滚动
+            });
+
+            window.addEventListener('click', function (event) {
+                if (event.target === detailsPage) {
+                    detailsPage.style.display = 'none';
+                    document.body.style.overflow = ''; // 重置主页面滚动
+                }
+            });
+        });
+    </script>
+</head>
+
+<body>
+<header>
+    <div class="x-front">
+        <a href="/" class="logo"><img src="/images/馆徽.png" alt="新四军军部旧址纪念馆馆徽"></a>
+        <ul>
+            <li><a href="/">泾县·云岭</a></li>
+            <li><a href="/">新四军军部旧址纪念馆</a></li>
+        </ul>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/li-shi-yan-ge">本馆概况</a></li>
+            <li><a href="/user/list-zixun">咨讯动态</a></li>
+            <li><a href="/jiao-yu-huo-dong">教育活动</a></li>
+            <li><a href="/xuan-chuan-ying-xiang">宣传影像</a></li>
+            <li><a href="/zai-xian-liu-yan">在线留言</a></li>
+            <li><a href="/dao-hang-ye">导航地图</a></li>
+            <li><a href="/admin-panel">管理员界面</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!--整体的内容-->
+<main>
+    <div class="container">
+        <div class="image">
+<!--            <img src="/images/屏幕截图%202024-07-09%20221304.png" style="width: 100%; height: 670px;" alt="教育活动主题图片">-->
+
+            <div class="image-carousel-container first-carousel" style="border-bottom: 3px solid #AD1717; box-shadow: 0 4px 6px -2px rgba(173, 23, 23, 0.3);">
+                <div class="image-carousel">
+                    <!-- 图片列表 -->
+                    <img src="/images/不做亡国奴.jpg" alt="Image 1" class="carousel-image active">
+                    <img src="/images/抗日.jpg" alt="Image 2" class="carousel-image">
+                    <img src="/images/缴获的日本军旗.jpg" alt="Image 3" class="carousel-image">
+                </div>
+                <!-- 指示器列表 -->
+                <div class="carousel-indicators">
+                    <div class="carousel-indicator active" data-index="0"></div>
+                    <div class="carousel-indicator" data-index="1"></div>
+                    <div class="carousel-indicator" data-index="2"></div>
+                </div>
+                <!-- 控制按钮 -->
+                <button class="carousel-control prev">‹</button>
+                <button class="carousel-control next">›</button>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // 获取第一个轮播图元素（添加错误检查）
+                    const firstCarousel = document.querySelector('.first-carousel');
+                    if (!firstCarousel) {
+                        console.error('First carousel not found!');
+                        return;
+                    }
+
+                    const firstCarouselImages = firstCarousel.querySelectorAll('.carousel-image');
+                    const firstIndicators = firstCarousel.querySelectorAll('.carousel-indicator');
+                    const firstPrevButton = firstCarousel.querySelector('.prev');
+                    const firstNextButton = firstCarousel.querySelector('.next');
+
+                    // 添加按钮存在检查
+                    if (!firstPrevButton || !firstNextButton) {
+                        console.error('Navigation buttons not found!');
+                        return;
+                    }
+
+                    let firstCurrentIndex = 0;
+                    let firstInterval;
+
+                    // 更新显示函数
+                    function updateDisplay(images, indicators, index) {
+                        images.forEach((img, i) => {
+                            img.classList.toggle('active', i === index);
+                        });
+                        indicators.forEach((indicator, i) => {
+                            indicator.classList.toggle('active', i === index);
+                        });
+                    }
+
+                    // 切换函数
+                    function goToSlide(index, images, indicators) {
+                        firstCurrentIndex = index;
+                        updateDisplay(images, indicators, firstCurrentIndex);
+                    }
+
+                    // 下一张
+                    function nextSlide() {
+                        const nextIndex = (firstCurrentIndex + 1) % firstCarouselImages.length;
+                        goToSlide(nextIndex, firstCarouselImages, firstIndicators);
+                    }
+
+                    // 上一张
+                    function prevSlide() {
+                        const prevIndex = (firstCurrentIndex - 1 + firstCarouselImages.length) % firstCarouselImages.length;
+                        goToSlide(prevIndex, firstCarouselImages, firstIndicators);
+                    }
+
+                    // 事件监听（使用更可靠的方式）
+                    firstPrevButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        prevSlide();
+                        resetInterval();
+                    });
+
+                    firstNextButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        nextSlide();
+                        resetInterval();
+                    });
+
+                    // 指示器点击
+                    firstIndicators.forEach((indicator, index) => {
+                        indicator.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            goToSlide(index, firstCarouselImages, firstIndicators);
+                            resetInterval();
+                        });
+                    });
+
+                    // 自动轮播控制
+                    function startInterval() {
+                        firstInterval = setInterval(nextSlide, 5000);
+                    }
+
+                    function resetInterval() {
+                        clearInterval(firstInterval);
+                        startInterval();
+                    }
+
+                    // 初始化
+                    updateDisplay(firstCarouselImages, firstIndicators, 0);
+                    startInterval();
+
+                    // 悬停控制
+                    firstCarousel.addEventListener('mouseenter', () => clearInterval(firstInterval));
+                    firstCarousel.addEventListener('mouseleave', startInterval);
+                });
+            </script>
+
+        </div>
+        <div class="education-top">
+            <div class="container1-top">
+                <div class="text" data-page-id="党史教育">党史教育</div>
+                <div class="text1"> / </div>
+                <div class="text" data-page-id="革命传统教育">革命传统教育</div>
+                <div class="text1"> / </div>
+                <div class="text" data-page-id="爱国主义教育">爱国主义教育</div>
+            </div>
+
+            <div class="container1-foot">
+                <!-- 水平滚动 -->
+                <div id="党史教育" class="page education-top">
+                    <!-- 党史教育 -->
+                    <div class="timeline-wrapper">
+                        <div class="timeline">
+                            <div class="timeline-event">
+                                <div class="timeline-circle"></div>
+                                <div class="timeline-content">
+                                    <a href="#details" class="image-link">
+                                        <img src="/images/项英.jpg" width="300" height="280" alt="项英同志照片">
+                                    </a>
+                                    <div class="text1">
+                                        <h3>项英同志</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>项英同志曾参与领导工人运动，为中国工人阶级的觉醒和组织做出了巨大贡献。他的一生，是对党忠诚、勇于斗争、无私奉献的生动写照。</p>
+                                    </div>
+                                </div>
+                                <div id="details" class="details-page">
+                                    <div class="details-wrapper" style="overflow-y: auto; max-height: 100%;">
+                                        <div class="details-content">
+                                            <img src="/images/项英.jpg" style="align-items: center;" class="details-image" alt="项英同志详细照片">
+                                            <h2>缅怀革命先烈项英同志 —— 记项英同志生平与贡献</h2>
+                                            <p>在中国革命的历史长河中，许多英勇无畏的革命先烈为国家和民族独立奉献了自己的生命。他们的故事，像一座座丰碑，激励着一代又一代人为实现中华民族的伟大复兴而奋斗。今天，我们把目光投向一位杰出的革命家、中国共产党早期的重要领导人之一 —— 项英同志，通过回顾他的生平事迹和贡献，汲取精神力量，传承红色基因。</p>
+                                            <div class="image-text-wrapper">
+                                                <div class="image-container">
+                                                    <img src="/images/项英1.png" class="details-image" style="height: 380px; width: 300px;" alt="项英同志历史照片">
+                                                </div>
+                                                <div class="text-container">
+                                                    <p>项英，原名项德隆，1925年加入中国共产党，是工人运动的优秀领导者之一。他生于福建连城，一位普通工人家庭的孩子，如何步入革命的道路，成为中国革命历史上的重要人物，背后有着怎样的故事？项英同志的革命生涯始于他的青年时期。1922年，他加入了中国共产党，随后投身于工人运动，组织和领导了多次重要的工人罢工和示威活动。他对工人阶级的深厚情感和对革命事业的坚定信念，使他在党内迅速崭露头角。在长期的革命斗争中，项英同志展现了卓越的政治觉悟和组织能力。1928年，他担任了中华全国总工会的秘书长，并作为党在工人运动中的代表，参与了多次重要的政治运动。在这一期间，项英同志的个人特质和领导才能得到了充分的展现。他不仅是一位策略家，更是一位勇于直面困难、敢于牺牲个人利益的真正战士。项英同志在抗日战争期间的贡献尤为突出。作为新四军的高级指挥员，他带领部队在敌后开展游击战争，有效地牵制了大量的日军，为中国人民的抗战胜利做出了重要贡献。他的军事才能和对民族解放事业的忠诚，赢得了同志们的广泛尊敬和爱戴。</p>
+                                                </div>
+                                            </div>
+                                            <p>除了军事斗争外，项英同志在党的建设和理论工作方面也做出了不凡的贡献。他深知理论对于革命实践的指导意义，积极倡导和推动党的理论学习，提高党员的政治素质和理论水平。他本人亦不断学习，将马克思列宁主义与中国革命实际相结合，为中国革命的胜利提供了坚实的理论支撑。然而，项英同志的生活并不是一帆风顺的。在革命的道路上，他经历了无数的艰难困苦，面对过失败和挫折。但他从未放弃过自己的信念，始终以坚定的意志和勇敢的精神，面对一切挑战。正是这种不屈不挠的精神，成就了他在中国革命史上的独特地位。项英同志的一生，是对后来者最好的教育和启示。他的故事告诉我们，无论遇到多大的困难和挑战，只要我们坚持信念，保持勇气，就没有克服不了的困难。更重要的是，项英同志的一生，体现了一个共产党员对于国家和人民无限的责任和忠诚。今天，当我们回望项英同志波澜壮阔的一生时，更应该思考如何继承和发扬他的革命精神。</p>
+                                            <div class="image-text-wrapper">
+                                                <div class="text-container">
+                                                    <p>在新的时代背景下，我们面临着不同的挑战和任务，但革命先烈的光辉事迹和崇高精神，仍然是激励我们前进的不竭动力。项英同志虽然已经离我们远去，但他对革命的献身精神、对党的无限忠诚、对人民的深厚情感，将永远铭记在我们心中。让我们以项英同志为榜样，不忘初心，牢记使命，为实现中华民族伟大复兴的中国梦，贡献我们的力量。</p>
+                                                </div>
+                                                <div class="image-container">
+                                                    <img src="/images/项英与领导人.png" style="margin-left: 20px; height: 200px; width: 300px;" class="details-image" alt="项英与领导人合影">
+                                                </div>
+                                            </div>
+                                            <button class="close-button">x</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/叶挺.jpg" width="300" height="280" alt="叶挺同志照片">
+                                    <div class="text1">
+                                        <h3>叶挺同志</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>叶挺同志是中国革命史上杰出的军事将领、无产阶级革命家，在抗日战争和解放战争时期，展现了坚定的革命意志和卓越的军事才能，是我们永远的学习榜样。</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-content">
+                                    <img src="/images/新四军.jpg" width="300" height="280" alt="新四军司令部照片">
+                                    <div class="text1">
+                                        <h3>新四军司令部</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>新四军司令部是中国共产党在抗日战争时期的重要军事指挥机构，它使我们深刻感受到中国共产党领导下的人民军队为了民族独立和人民解放所付出的巨大牺牲和努力。</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/军部旧址红色书屋.jpg" width="300" height="280" alt="指挥部会议室">
+                                    <div class="text1">
+                                        <h3>军部旧址红色书屋</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>泾县新四军军部旧址红色书屋是在革命旧址上建立的文化空间，收藏并陈列了大量抗日战争时期的历史文献、革命书籍和先烈事迹材料，是访客深入了解新四军历史、传承红色精神的重要学习场所。</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/皖南事变经过要图.png" width="300" height="280" alt="皖南事变经过要图">
+                                    <div class="text1">
+                                        <h3>皖南事变经过要图</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>皖南事变经过要图展现了1941年1月新四军军部及所属9000余人奉命北移，在皖南泾县茂林地区遭国民党8万余兵力伏击，经七昼夜血战，除约2000人突围外，大部牺牲或被俘，军长叶挺被扣押，副军长项英等遇害的悲壮过程。</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="革命传统教育" class="page education-top" style="display: none;">
+                    <!-- 革命传统教育 -->
+                    <div class="timeline-wrapper">
+                        <div class="timeline">
+                            <div class="timeline-event">
+                                <div class="timeline-circle"></div>
+                                <div class="timeline-content">
+                                    <img src="/images/作战图.jpg" width="300" height="280" alt="新四军作战图">
+                                    <div class="text1">
+                                        <h3>新四军作战图</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>新四军作战图是一幅记录着抗日战争时期新四军英勇斗争历史的军事地图。它不仅详细标注了新四军在各个战役中的作战路线和战略布局，还通过符号和注释展示了军队的行动策略和战术变化，是研究当时战争状况的珍贵资料。从革命传统教育的角度看，新四军作战图是对年轻一代进行爱国主义和革命精神教育的宝贵资源。它能够帮助年轻人直观地理解历史，感受先辈们在艰苦环境下的斗争智慧和不屈不挠的决心。通过对这幅作战图的学习，可以传承红色基因，激发青年的民族自豪感和历史责任感。更重要的是，新四军作战图体现了团结、牺牲和胜利的精神，这些都是当代年轻人应继承和发扬的革命传统。通过组织参观革命纪念地、开展革命故事讲座等活动，可以更加生动地向年轻人展示这段历史，使革命传统教育更加鲜活、深入人心。</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/新青年.jpg" width="300" height="280" alt="新青年活动照片">
+                                    <div class="text1">
+                                        <h3>新青年</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>在当今时代，作为新时代的青年，我们有必要深入学习和继承革命传统教育。革命前辈们以坚定的信念、无私的奉献和巨大的牺牲赢得了革命的胜利，为我们铺就了和平发展的道路。这一切，都是新时代青年应该铭记的历史责任和精神财富。革命传统教育不仅仅是历史的回顾，更是对革命精神的传承。这种精神核心包括坚定的理想信念、对国家和人民的无限忠诚、艰苦奋斗和敢于牺牲的精神。对于新青年而言，学习这些革命传统，意味着要结合时代要求，将其融入到学习、工作与生活的各个方面，不断激发爱国热情和奋斗动力。现代新青年生活在一个信息爆炸、快速发展的时代，面对的挑战和诱惑比以往任何时代都要多。因此，革命传统教育显得尤为重要。新青年应当通过学习革命历史，深刻理解先辈们的崇高品质和伟大事迹，从而树立正确的世界观、人生观和价值观。这不仅能够提升个人的道德修养和思想境界，还能助力青年更好地贡献于国家的发展和进步。同时，革命传统教育也是新青年成长的重要营养。通过了解革命历程中的艰难困苦，青年一代可以学会在逆境中坚持，面对困难不退缩，培养解决问题的能力和承担社会责任的意识。</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-content">
+                                    <img src="/images/日本投降.jpg" width="300" height="280" alt="新四军缴获的日本国旗">
+                                    <div class="text1">
+                                        <h3>新四军缴获的日本国旗</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>新四军在抗日战争中缴获日本国旗的历史事件，是革命传统教育中的生动教材。这一历史行为不仅象征着中国军队在战场上的胜利，更体现了中华民族抗击侵略、争取自由的决心和勇气。作为革命传统教育的重要内容，新四军缴获日本国旗的故事，传递着力量与希望。它让我们深刻感受到，在民族危难之际，无数革命先烈挺身而出，用鲜血和生命捍卫国家尊严。这种行为展现了中华儿女不屈不挠的民族精神和对和平的坚定追求。新时代的青年生活在和平年代，但不应忘记历史。通过了解和学习新四军缴获日本国旗等革命历史事件，可以激发青年一代的爱国情怀，增强民族自豪感和责任感。这种教育方式有助于引导年轻人树立正确的历史观、民族观，鼓励他们在新时代背景下，为国家的发展贡献力量。同时，新四军缴获日本国旗的故事也是对过去苦难历史的铭记，提醒我们要珍惜现在的和平环境。通过这样的革命传统教育，我们应当传承和发扬先辈们英勇斗争的精神，坚守和平与发展的道路，共同维护世界和平。</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/沙场.jpg" width="300" height="280" alt="项英同志沙场照片">
+                                    <div class="text1">
+                                        <h3>项英同志</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>项英同志曾参与领导工人运动，为中国工人阶级的觉醒和组织做出了巨大贡献。他的一生，是对党忠诚、勇于斗争、无私奉献的生动写照。在抗日战争时期，项英同志坚持抗日民族统一战线，积极组织和领导抗日救亡活动，展现了共产党人坚定的民族立场和高远的革命理想。他的革命实践和崇高精神，是党史教育中激励后人的重要内容，提醒我们在新时期继续发扬党的光荣传统和优良作风，为实现中华民族伟大复兴的中国梦而不懈奋斗。通过学习项英同志的事迹，我们能够深刻理解党的历史，汲取前进的力量，坚定理想信念，增强历史责任感。</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/皖南事变.jpg" width="300" height="280" alt="皖南事变历史照片">
+                                    <div class="text1">
+                                        <h3>项英同志</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>项英同志曾参与领导工人运动，为中国工人阶级的觉醒和组织做出了巨大贡献。他的一生，是对党忠诚、勇于斗争、无私奉献的生动写照。在抗日战争时期，项英同志坚持抗日民族统一战线，积极组织和领导抗日救亡活动，展现了共产党人坚定的民族立场和高远的革命理想。他的革命实践和崇高精神，是党史教育中激励后人的重要内容，提醒我们在新时期继续发扬党的光荣传统和优良作风，为实现中华民族伟大复兴的中国梦而不懈奋斗。通过学习项英同志的事迹，我们能够深刻理解党的历史，汲取前进的力量，坚定理想信念，增强历史责任感。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="爱国主义教育" class="page education-top" style="display: none;">
+                    <!-- 爱国主义教育 -->
+                    <div class="timeline-wrapper">
+                        <div class="timeline">
+                            <div class="timeline-event">
+                                <div class="timeline-circle"></div>
+                                <div class="timeline-content">
+                                    <img src="/images/蜡像.jpg" width="300" height="280" alt="新四军识字班蜡像">
+                                    <div class="text1">
+                                        <h3>新四军开识字班教村民识字</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>在抗日战争时期，新四军不仅在战场上抗击敌人，还积极开展教育工作，帮助群众识字，提高民众的文化水平。这一行动，虽然看似与战争无关，实则是深层次的爱国主义教育，对于提升民众的国家认同感和民族自豪感起到了重要作用。新四军教村民识字，不单是文化知识的传授，更通过教育灌输了爱国思想。在当时艰苦的环境下，新四军官兵利用战斗间隙，向村民传播文化知识，讲述国家大事，引导他们认识到抗日的重要性。这种教育方式，使得识字的村民逐渐明白，个人的命运与国家的存亡紧密相连，要为国家的独立和民族的解放贡献力量。新四军的这一做法，也深化了军民关系。村民们通过学习，增长了见识，了解到新四军是人民的队伍，是在为人民的利益而战斗。这不仅增强了民众对新四军的支持，也为抗日民族统一战线的建立打下了坚实的基础。当今时代，虽然环境发生了巨大变化，但新四军教人识字中的爱国主义精神依然值得我们传承。教育仍然是培养爱国情怀、增强国家认同的重要途径。通过教育，让更多的人了解历史，认识国家的发展，激发爱国情感，是新时代爱国主义教育的重要内容。</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/烈士墙.jpg" width="300" height="280" alt="新四军烈士墙">
+                                    <div class="text1">
+                                        <h3>新四军烈士墙</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>新四军烈士墙，作为一处充满沉痛历史和革命精神的纪念地，承载着对英烈的无尽追思和对爱国精神的传承。这面墙上刻录着在抗日战争中牺牲的新四军烈士姓名，每一个名字背后都是一个鲜活的生命，是一个家庭的巨大牺牲，是一段英勇无畏的抗战历史。新四军烈士墙不仅是向烈士们致敬的象征，更是爱国主义教育的重要场所。它提醒我们，今天的幸福生活是无数先烈用鲜血和生命换来的。通过参观烈士墙，青年一代可以直观地感受到战争的残酷和新四军战士的英勇，从而深刻理解到现在和平生活的来之不易。烈士墙上的每一个名字，都象征着一种坚定的信念和对国家的无限忠诚。他们为了民族的独立和人民的自由幸福，毅然投入到抗日的洪流中，展现了中华儿女不屈不挠的斗争精神。这种精神是新时代爱国主义教育的核心内容，是激励当代青年勇于担当、贡献于国家和社会建设的重要动力源泉。新四军烈士墙也是一面镜子，映照出每个人心中的爱国情怀。站在这面墙前，我们不仅缅怀英烈，更应思考如何继承和发扬他们的遗志，如何在新时代为实现中华民族伟大复兴的中国梦贡献力量。</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-content">
+                                    <img src="/images/丹心.jpg" width="300" height="280" alt="云岭烽火战士丹心照片">
+                                    <div class="text1">
+                                        <h3>云岭烽火 战士丹心</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>云岭烽火，是指在抗日战争时期，云岭地区新四军战士们英勇抗击日军、保卫家园的壮烈历史。在这片热土上，无数战士表现出了超乎寻常的勇气和坚定，他们用生命和热血书写了抗战的壮丽篇章，体现了对祖国和人民的无限忠诚与爱国情怀。作为新时代的青年，我们应从云岭烽火中汲取力量，铭记那些为国捐躯的战士们的英雄事迹。他们面对强敌不屈不挠、坚持到底的精神，是我们进行爱国主义教育的宝贵财富。这种精神激励着我们每一个人，要珍惜来之不易的和平，不忘历史，珍爱国家，维护国家的尊严和利益。同时，云岭烽火也提醒我们，国家的命运掌握在每一个国民的手中。每个公民都应承担起责任，为国家的发展贡献自己的力量。通过学习战士丹心、无私奉献的精神，我们可以培养出坚定的爱国心和强烈的民族自豪感，为实现中华民族伟大复兴的中国梦而努力。新时代的爱国主义教育，不仅仅是口头上的宣讲，更是实际行动上的体现。我们要继承和发扬云岭烽火中战士们不怕牺牲、英勇斗争的精神，将这种精神转化为推动国家发展和社会进步的实际行动。只有这样，我们才能真正不负英烈的遗志，不负这个伟大时代的召唤。</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/抗日.jpg" width="300" height="280" alt="抗日战争照片">
+                                    <div class="text1">
+                                        <h3>项英同志</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>项英同志曾参与领导工人运动，为中国工人阶级的觉醒和组织做出了巨大贡献。他的一生，是对党忠诚、勇于斗争、无私奉献的生动写照。在抗日战争时期，项英同志坚持抗日民族统一战线，积极组织和领导抗日救亡活动，展现了共产党人坚定的民族立场和高远的革命理想。他的革命实践和崇高精神，是党史教育中激励后人的重要内容，提醒我们在新时期继续发扬党的光荣传统和优良作风，为实现中华民族伟大复兴的中国梦而不懈奋斗。通过学习项英同志的事迹，我们能够深刻理解党的历史，汲取前进的力量，坚定理想信念，增强历史责任感。</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/项英.jpg" width="300" height="280" alt="项英同志照片">
+                                    <div class="text1">
+                                        <h3>项英同志</h3>
+                                    </div>
+                                    <div class="text2">
+                                        <p>项英同志曾参与领导工人运动，为中国工人阶级的觉醒和组织做出了巨大贡献。他的一生，是对党忠诚、勇于斗争、无私奉献的生动写照。在抗日战争时期，项英同志坚持抗日民族统一战线，积极组织和领导抗日救亡活动，展现了共产党人坚定的民族立场和高远的革命理想。他的革命实践和崇高精神，是党史教育中激励后人的重要内容，提醒我们在新时期继续发扬党的光荣传统和优良作风，为实现中华民族伟大复兴的中国梦而不懈奋斗。通过学习项英同志的事迹，我们能够深刻理解党的历史，汲取前进的力量，坚定理想信念，增强历史责任感。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="education-center">
+        </div>
+
+        <div class="education-foot">
+            <div class="container2-top">
+                <div class="text1">教育资源</div>
+                <div class="text1"> - </div>
+                <div class="text" data-page-id="历史文献">历史文献</div>
+                <div class="text1"> / </div>
+                <div class="text" data-page-id="音频资料">音频资料</div>
+            </div>
+
+            <div class="container2-foot">
+                <div id="历史文献" class="page education-foot">
+                    <!-- 历史文献 -->
+                    <div class="timeline-wrapper">
+                        <div class="timeline">
+                            <div class="timeline-event">
+                                <div class="timeline-circle"></div>
+                                <div class="timeline-content">
+                                    <img src="/images/成为时局中心的新四军.png" width="300" height="300" alt="《成为时局中心的新四军》封面">
+                                    <div class="text1">
+                                        <h3>《成为时局中心的新四军》</h3>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/新四军与抗日战争.png" width="300" height="300" alt="《新四军与抗日战争》封面">
+                                    <div class="text1">
+                                        <h3>《新四军与抗日战争》</h3>
+                                    </div>
+                                </div>
+                                <div class="timeline-content">
+                                    <img src="/images/新四军人物志.png" width="300" height="300" alt="《新四军人物志》封面">
+                                    <div class="text1">
+                                        <h3>《新四军人物志》</h3>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/新四军在皖南.png" width="300" height="300" alt="《新四军在皖南》封面">
+                                    <div class="text1">
+                                        <h3>《新四军在皖南》</h3>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/新四军文献.png" width="300" height="300" alt="《新四军文献》封面">
+                                    <div class="text1">
+                                        <h3>《新四军文献》</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="音频资料" class="page education-foot" style="display: none;">
+                    <!-- 音频资料 -->
+                    <div class="timeline-wrapper">
+                        <div class="timeline">
+                            <div class="timeline-event">
+                                <div class="timeline-circle"></div>
+                                <div class="timeline-content">
+                                    <img src="/images/1.png" width="300" height="300" alt="音频资料1封面">
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/2.png" width="300" height="300" alt="音频资料2封面">
+                                </div>
+                                <div class="timeline-content">
+                                    <img src="/images/3.png" width="300" height="300" alt="音频资料3封面">
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/4.png" width="300" height="300" alt="音频资料4封面">
+                                </div>
+
+                                <div class="timeline-content">
+                                    <img src="/images/5.png" width="300" height="300" alt="音频资料5封面">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2024 新四军军部旧址纪念馆. 安徽师范大学</p>
+</footer>
+</body>
+
+</html>

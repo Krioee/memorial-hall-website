@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 改变浏览器logo -->
+    <link rel="icon" href="/images/馆徽.png" type="image/png"> <!-- 改为绝对路径 -->
+    <title>新四军军部旧址纪念馆</title>
+    <link rel="stylesheet" href="/css/宣传影像/宣传影像.css"> <!-- 改为绝对路径 -->
+</head>
+
+<body>
+    <header>
+        <div class="x-front">
+            <a href="/" class="logo"><img src="/images/馆徽.png" alt="新四军军部旧址纪念馆馆徽"></a>
+            <ul>
+                <li><a href="/">泾县·云岭</a></li>
+                <li><a href="/">新四军军部旧址纪念馆</a></li>
+            </ul>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="/">首页</a></li>
+                <li><a href="/li-shi-yan-ge">本馆概况</a></li>
+                <li><a href="/user/list-zixun">咨讯动态</a></li>
+                <li><a href="/jiao-yu-huo-dong">教育活动</a></li>
+                <li><a href="/xuan-chuan-ying-xiang">宣传影像</a></li>
+                <li><a href="/zai-xian-liu-yan">在线留言</a></li>
+                <li><a href="/dao-hang-ye">导航地图</a></li>
+                <li><a href="/admin-panel">管理员界面</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div>
+            <!--        <img src="/images/bigdoor.png" alt="纪念馆大门图片" class="main-image">-->
+
+            <div class="image-carousel-container first-carousel"
+                style="border-bottom: 3px solid #AD1717; box-shadow: 0 4px 6px -2px rgba(173, 23, 23, 0.3);">
+                <div class="image-carousel">
+                    <!-- 图片列表 -->
+                    <img src="/images/游客中心.jpg" alt="Image 1" class="carousel-image active">
+                    <img src="/images/皖南事变.jpg" alt="Image 2" class="carousel-image">
+                    <img src="/images/项英铜像.jpg" alt="Image 3" class="carousel-image">
+                </div>
+                <!-- 指示器列表 -->
+                <div class="carousel-indicators">
+                    <div class="carousel-indicator active" data-index="0"></div>
+                    <div class="carousel-indicator" data-index="1"></div>
+                    <div class="carousel-indicator" data-index="2"></div>
+                </div>
+                <!-- 控制按钮 -->
+                <button class="carousel-control prev">‹</button>
+                <button class="carousel-control next">›</button>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    // 获取轮播图元素
+                    const carousel = document.querySelector('.first-carousel');
+                    const images = carousel.querySelectorAll('.carousel-image');
+                    const indicators = carousel.querySelectorAll('.carousel-indicator');
+                    const prevBtn = carousel.querySelector('.prev');
+                    const nextBtn = carousel.querySelector('.next');
+                    let currentIndex = 0;
+                    let interval;
+
+                    // 更新显示
+                    function updateDisplay() {
+                        images.forEach((img, index) => {
+                            img.classList.toggle('active', index === currentIndex);
+                        });
+
+                        indicators.forEach((indicator, index) => {
+                            indicator.classList.toggle('active', index === currentIndex);
+                        });
+                    }
+
+                    // 下一张
+                    function nextSlide() {
+                        currentIndex = (currentIndex + 1) % images.length;
+                        updateDisplay();
+                    }
+
+                    // 上一张
+                    function prevSlide() {
+                        currentIndex = (currentIndex - 1 + images.length) % images.length;
+                        updateDisplay();
+                    }
+
+                    // 自动轮播
+                    function startAutoPlay() {
+                        interval = setInterval(nextSlide, 5000);
+                    }
+
+                    // 事件监听
+                    prevBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        clearInterval(interval);
+                        prevSlide();
+                        startAutoPlay();
+                    });
+
+                    nextBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        clearInterval(interval);
+                        nextSlide();
+                        startAutoPlay();
+                    });
+
+                    // 指示器点击
+                    indicators.forEach((indicator, index) => {
+                        indicator.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            clearInterval(interval);
+                            currentIndex = index;
+                            updateDisplay();
+                            startAutoPlay();
+                        });
+                    });
+
+                    // 初始化
+                    startAutoPlay();
+
+                    // 悬停暂停
+                    carousel.addEventListener('mouseenter', () => clearInterval(interval));
+                    carousel.addEventListener('mouseleave', startAutoPlay);
+                });
+            </script>
+
+        </div>
+        <div class="video-section">
+            <!-- 幕布装饰 -->
+            <div class="curtain-left"></div>
+            <div class="curtain-right"></div>
+
+            <h2 class="title-with-images">
+                <img src="/images/yun_left.png" alt="装饰性左侧云图" class="side-image">
+                <span>走进纪念馆</span>
+                <img src="/images/yun_right.png" alt="装饰性右侧云图" class="side-image">
+            </h2>
+
+            <div class="video-container">
+                <video id="myVideo" controls>
+                    <source src="/video/weic.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+            </div>
+
+            <div class="slanted-bg">
+                <div class="video-description">
+                    这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍.这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍
+                    这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍这是一段视频的介绍
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 新四军军部旧址纪念馆. 安徽师范大学</p>
+    </footer>
+
+    <script src="/js/progress.js"></script> <!-- 改为绝对路径 -->
+</body>
+
+</html>

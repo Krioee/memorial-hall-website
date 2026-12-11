@@ -1,0 +1,400 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: #af0e0e;
+    padding: 2px 0;
+    display: flex;
+    /*元素平均分配空间*/
+    justify-content: space-between;
+    /*上下居中*/
+    align-items: center;
+    /*位置相对固定*/
+    position: relative;
+    /*z-index: 10;*/
+}
+/*导航栏，左边logo*/
+.x-front {
+    margin-top: 2px;
+    display: flex;
+    /*前缀没有*/
+    list-style: none;
+    margin-left: 30px;
+}
+.x-front img{
+    width: 70px;
+}
+.x-front ul li {
+    margin: 0 -30px;
+    list-style: none;
+    text-align: center;
+}
+.x-front ul li a {
+    text-decoration: none;
+    font-size: 1.20em;
+    color: white;
+    font-family: 华文新魏, Arial, sans-serif ;
+}
+/*导航栏，右边文字*/
+nav {
+    margin-right: 30px;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-family: 华文中宋, Arial, sans-serif;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 18px;
+}
+nav a:hover{
+    color: #fcd854;
+
+    /*background:#570d02;*/
+    display: block;
+}
+
+.div1{
+    height:800px;
+    width:100%;
+}
+.div1 img{
+    height:100%;
+    width:100%;
+}
+.div2 {
+    display: flex;
+
+    height: 100px;
+    margin-top: 20px;
+}
+.div2left {
+    flex: 1; /* 原 1.8 → 改为 1，减少宽度占比 */
+    background-color: #fff;
+    padding: 10px;
+    margin-right: 10px;
+}
+.div2left img {
+    height: 100%;
+    width: 40%;
+    padding-top: 2px;
+    padding-left: 400px; /* 若左侧图片因宽度缩小偏移，可适当减小此值（如 300px） */
+}
+
+/* 中间标题区：扩大 flex 比例，增加长度 */
+.div2centent {
+    flex: 2; /* 原 0.5 → 改为 2，大幅增加宽度占比（数值越大，宽度越宽） */
+    /* 如需更宽，可继续增大此值（如 3、4 等，根据视觉效果调整） */
+    background: url(""); /* 可保留背景图，若有图建议补充完整路径 */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 10px 20px; /* 增加左右内边距，让文字更舒展 */
+    margin-left: 10px;
+    margin-right: 10px;
+    text-align: center; /* 确保文字在中间区域内居中 */
+}
+.div2centent h1 {
+    margin: 0; /* 清除默认边距，避免文字偏移 */
+    font-size: 28px; /* 字体大小适配宽度，可按需调整 */
+    white-space: nowrap; /* 防止文字换行（若标题较长） */
+}
+
+/* 右侧装饰区：同左侧，缩小 flex 比例 */
+.div2right {
+    flex: 1; /* 原 1.8 → 改为 1，减少宽度占比 */
+    background-color: #fff;
+    padding: 10px;
+}
+.div2right img {
+    height: 100%;
+    width: 40%;
+    padding-top: 2px;
+    padding-right: 100px;
+}
+.div2centent h1{
+    color: #AD1717;
+    font-weight: bolder;
+    /*opacity: 1;*/
+    margin-top: 0px;
+    font-size: 48px;
+
+    font-family: 华文楷体, Arial, sans-serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.div3{
+    height: 400px;
+    margin-left: 50px;
+    margin-right: 50px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #570d02;
+    border-radius: 10px;
+    display: flex;
+}
+.div3left{
+    flex: 1;
+    background: #AD1718;
+}
+.div3left h2{
+    margin-left: 60px;
+    margin-top: 30px;
+    color: white;
+
+}
+.div3left p{
+    margin-left: 60px;
+    margin-top: 30px;
+    color: white;
+
+}
+.div3right{
+    flex:1;
+    background: white;
+    display: flex;
+}
+.div3right1{
+    flex:0.8;
+}
+.div3right2{
+    flex:0.2;
+}
+.div3right2 img{
+    margin-right: 0px;
+    margin-top: 0px;
+    display: block;
+    max-width: 150px; /* 图片的最大宽度不超过150像素 */
+    height: auto; /* 高度自动调整以保持图片比例 */
+}
+
+.div3right1 h2{
+    margin-left: 60px;
+    margin-top: 30px;
+    color: black;
+
+}
+.div3right1 p{
+    margin-left: 60px;
+    margin-top: 30px;
+    color: black;
+
+}
+.div4 {
+    display: flex;
+
+    height: 100px;
+    margin-top: 20px;
+}
+.div4left {
+    flex: 1; /* 原 1.8 → 改为 1，减少宽度占比 */
+    background-color: #fff;
+    padding: 10px;
+    margin-right: 10px;
+}
+.div4left img {
+    height: 100%;
+    width: 40%;
+    padding-top: 2px;
+    padding-left: 400px; /* 若左侧图片因宽度缩小偏移，可适当减小此值（如 300px） */
+}
+
+/* 中间标题区：扩大 flex 比例，增加长度 */
+.div4centent {
+    flex: 2; /* 原 0.5 → 改为 2，大幅增加宽度占比（数值越大，宽度越宽） */
+    /* 如需更宽，可继续增大此值（如 3、4 等，根据视觉效果调整） */
+    background: url(""); /* 可保留背景图，若有图建议补充完整路径 */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 10px 20px; /* 增加左右内边距，让文字更舒展 */
+    margin-left: 10px;
+    margin-right: 10px;
+    text-align: center; /* 确保文字在中间区域内居中 */
+}
+.div4centent h1 {
+    margin: 0; /* 清除默认边距，避免文字偏移 */
+    font-size: 28px; /* 字体大小适配宽度，可按需调整 */
+    white-space: nowrap; /* 防止文字换行（若标题较长） */
+}
+
+/* 右侧装饰区：同左侧，缩小 flex 比例 */
+.div4right {
+    flex: 1; /* 原 1.8 → 改为 1，减少宽度占比 */
+    background-color: #fff;
+    padding: 10px;
+}
+.div4right img {
+    height: 100%;
+    width: 40%;
+    padding-top: 2px;
+    padding-right: 100px;
+}
+
+.div4centent h1{
+    color: #AD1717;
+    font-weight: bolder;
+    /*opacity: 1;*/
+    margin-top: 0px;
+    font-size: 48px;
+
+    font-family: 华文楷体, Arial, sans-serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+.div5{
+    height: 600px;
+    margin-left: 50px;
+    margin-right: 50px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #570d02;
+    border-radius: 10px;
+    display: flex;
+}
+.div5left {
+    width: 50%; /* 占据容器的一半宽度 */
+    height: 100%; /* 高度与容器相同 */
+    border-right: 5px solid #570d02; /* 右侧边框 */
+    background-color: #f0f0f0; /* 背景色 */
+    float: left; /* 浮动到左边 */
+}
+
+.div5left iframe {
+    width: 100%; /* 宽度填满父元素 */
+    height: 99%; /* 高度填满父元素 */
+}
+.div5right {
+    width: 50%; /* 占据容器的一半宽度 */
+    height: 100%; /* 高度与容器相同 */
+    display: flex; /* 启用网格布局 */
+    flex-direction: column;
+}
+.div5right hh1{
+    width:100%;
+    height:30%;
+    background-color: #AD1717;
+}
+.hh1 .title{
+    text-align: center;
+    color: #AD1717;
+
+}
+.div5right .content{
+    font-family: 华文楷体, Arial, sans-serif;
+    margin-left: 30px;
+    width:90%;
+    height: 130px;
+    background-color: #AD1717;
+    border-radius: 10px;
+
+    padding: 5px;
+}
+.content h2{
+    color: white;
+    margin-bottom: 3px;
+    margin-left: 27px;
+
+    /*margin-top: 5px;*/
+
+}
+.content h3{
+    color: white;
+    margin-left: 30px;
+    margin-right: 30px;
+    margin-top: 0px;
+
+}
+.div6 {
+    display: flex;
+
+    height: 100px;
+    margin-top: 20px;
+}
+.div6left {
+    flex: 1; /* 原 1.8 → 改为 1，减少宽度占比 */
+    background-color: #fff;
+    padding: 10px;
+    margin-right: 10px;
+}
+.div6left img {
+    height: 100%;
+    width: 40%;
+    padding-top: 2px;
+    padding-left: 400px; /* 若左侧图片因宽度缩小偏移，可适当减小此值（如 300px） */
+}
+
+/* 中间标题区：扩大 flex 比例，增加长度 */
+.div6centent {
+    flex: 2; /* 原 0.5 → 改为 2，大幅增加宽度占比（数值越大，宽度越宽） */
+    /* 如需更宽，可继续增大此值（如 3、4 等，根据视觉效果调整） */
+    background: url(""); /* 可保留背景图，若有图建议补充完整路径 */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 10px 20px; /* 增加左右内边距，让文字更舒展 */
+    margin-left: 10px;
+    margin-right: 10px;
+    text-align: center; /* 确保文字在中间区域内居中 */
+}
+.div6centent h1 {
+    margin: 0; /* 清除默认边距，避免文字偏移 */
+    font-size: 28px; /* 字体大小适配宽度，可按需调整 */
+    white-space: nowrap; /* 防止文字换行（若标题较长） */
+}
+
+/* 右侧装饰区：同左侧，缩小 flex 比例 */
+.div6right {
+    flex: 1; /* 原 1.8 → 改为 1，减少宽度占比 */
+    background-color: #fff;
+    padding: 10px;
+}
+.div6right img {
+    height: 100%;
+    width: 40%;
+    padding-top: 2px;
+    padding-right: 100px;
+}
+
+.div6centent h1{
+    color: #AD1717;
+    font-weight: bolder;
+    /*opacity: 1;*/
+    margin-top: 0px;
+    font-size: 48px;
+
+    font-family: 华文楷体, Arial, sans-serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+.div7 {
+    height: 800px;
+    margin-left: 20px;
+    margin-right: 20px;
+
+    padding: 30px;
+
+}
+.div7 img{
+    height: 100%;
+    width: 100%;
+}
+
+
+/*底部*/
+footer {
+    background: #AD1717;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    bottom: 0;
+    width: 100%;
+}

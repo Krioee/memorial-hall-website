@@ -1,0 +1,145 @@
+main .theme {
+    margin-top: 0px;
+
+    width: 100%;
+    height: 660px;
+}
+
+main .box {
+    margin-top: -4px;
+    display: flex;
+    flex-direction: row;
+
+    width: 100%;
+    height: 770px;
+}
+
+.box #content {
+    display: inline-block;
+    margin-left: 60px;
+
+    border-left: 2px solid #A52A2A;
+    border-right: 2px solid #A52A2A;
+    border-bottom: 2px solid #A52A2A;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+
+    width: 320px;
+    height: 648px;
+}
+
+#content {
+    display: block;
+    margin-left: 60px;
+    border-left: 2px solid #A52A2A;
+    border-right: 2px solid #A52A2A;
+    border-bottom: 2px solid #A52A2A;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    width: 320px;
+    height: 648px;
+    box-sizing: border-box;
+    overflow: hidden;
+    /* 或 auto */
+}
+
+#content img {
+    width: 100%;
+    height: auto;
+    opacity: 0.5;
+}
+
+#content img#top {
+    margin-bottom: 20px;
+}
+
+#content img#bottom {
+    margin-top: 20px;
+}
+
+#content a {
+    color: #fff;
+    font: normal 700 20px 楷体;
+    text-decoration: none;
+}
+
+#content div {
+    width: 100%;
+    height: 60px;
+    margin: 50px 0;
+    text-align: center;
+    line-height: 60px;
+}
+
+#content .text-block {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    background-image: url('../../images/文本外框—红.png');
+}
+
+#content div:hover {
+    background-image: url('../../images/文本外框—棕.png');
+}
+
+#content2 {
+    display: inline-block;
+    margin: 100px 120px 0 85px;
+
+    border: 3px solid #A52A2A;
+    border-radius: 15px;
+
+    width: 1035px;
+    height: 506px;
+
+    position: relative;
+}
+
+#content2 img {
+    width: 10%;
+    height: auto;
+    position: absolute;
+    /* 使用绝对定位 */
+}
+
+#content2 div {
+    width: 830px;
+    height: 300px;
+
+    margin: 50px auto;
+
+    font: normal 400 22px 楷体;
+}
+
+#content2 div p {
+    margin: 5px;
+
+    text-indent: 2em;
+    line-height: 35px;
+}
+
+#content2 #左上 {
+    top: 0;
+    left: 0;
+    /* 根据图片和容器的实际尺寸调整 */
+}
+
+#content2 #右上 {
+    top: 0;
+    right: 0;
+    /* 根据图片和容器的实际尺寸调整 */
+}
+
+#content2 #左下 {
+    bottom: 0;
+    left: 0;
+    /* 根据图片和容器的实际尺寸调整 */
+}
+
+#content2 #右下 {
+    bottom: 0;
+    right: 0;
+    /* 根据图片和容器的实际尺寸调整 */
+}

@@ -1,0 +1,427 @@
+* {
+    box-sizing: border-box; /* 确保所有元素使用 border-box */
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: #af0e0e;
+    padding: 2px 0;
+    display: flex;
+    /*元素平均分配空间*/
+    justify-content: space-between;
+    /*上下居中*/
+    align-items: center;
+    /*位置相对固定*/
+    position: relative;
+    /*z-index: 10;*/
+}
+/*导航栏，左边logo*/
+.x-front {
+    margin-top: 2px;
+    display: flex;
+    /*前缀没有*/
+    list-style: none;
+    margin-left: 30px;
+}
+.x-front img{
+    width: 70px;
+}
+.x-front ul li {
+    margin: 0 -30px;
+    list-style: none;
+    text-align: center;
+}
+.x-front ul li a {
+    text-decoration: none;
+    font-size: 1.20em;
+    color: white;
+    font-family: 华文新魏, Arial, sans-serif ;
+}
+/*导航栏，右边文字*/
+nav {
+    margin-right: 30px;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-family: 华文中宋, Arial, sans-serif;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 18px;
+}
+nav a:hover{
+    color: #fcd854;
+
+    /*background:#570d02;*/
+    display: block;
+}
+
+/***************************************************************************************************/
+/*main*/
+/*轮播图*/
+/* 图片轮播容器样式 */
+.image-carousel-container {
+    height: 750px; /* 确保轮播容器的高度 */
+    position: relative;
+    overflow: hidden;
+}
+.image-carousel {
+    overflow: hidden;
+    position: relative;
+    height: 100%; /* 填充整个轮播容器高度 */
+}
+.carousel-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    display: block; /* 默认所有图片都显示，但设置为不可见 */
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out; /* 添加transform过渡 */
+
+}
+
+.carousel-image.active {
+    opacity: 1; /* 当图片激活时，设置为可见 */
+    transform: scale(1.05); /* 轻微放大，增加视觉效果 */
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+/* 添加动画效果 */
+@keyframes fade {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+/* 当图片被激活时使用动画 */
+.carousel-image.active {
+    animation-name: fade;
+    animation-duration: 0.5s;
+}
+/* 指示器样式 */
+.carousel-indicators {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    list-style: none;
+    padding: 0;
+}
+.carousel-indicator {
+    width: 10px;
+    height: 10px;
+    background-color: #fff;
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: background-color 0.3s, transform 0.3s;
+    background-color: rgba(255, 255, 255, 0.7); /* 半透明白色背景 */
+}
+.carousel-indicator.active {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 1); /* 激活状态为不透明 */
+    transform: scale(0.9); /* 点击时轻微缩小，增加反馈效果 */
+}
+.carousel-indicator:hover,
+.carousel-indicator:focus {
+    background-color: rgba(255, 255, 255, 1); /* 鼠标悬浮或聚焦时为不透明 */
+}
+/* 控制按钮样式 */
+.carousel-control {
+    /* 增大按钮尺寸 */
+    width: 50px;
+    height: 50px;
+    font-size: 30px; /* 增大箭头大小 */
+
+    /* 背景透明 */
+    background-color: rgba(255, 255, 255, 0.3); /* 半透明白色 */
+    border: none;
+    border-radius: 50%; /* 圆形按钮 */
+
+    /* 确保按钮在最上层 */
+    z-index: 1000;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    /* 鼠标悬停效果 */
+    transition: background-color 0.3s ease;
+}
+.carousel-control:hover,
+.carousel-control:focus {
+    background-color: #AD1717;
+}
+.prev { left: 20px; }
+.next { right: 20px; }
+/***************************************************************************************************/
+
+/* 主要内容样式 */
+main .theme {
+    margin-top: 0;
+    width: 100%;
+    height: 600px;
+}
+
+main .box {
+    margin-top: -4px;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 600px;
+}
+
+#content {
+    display: block;
+    margin-left: 60px;
+    border-left: 2px solid #A52A2A;
+    border-right: 2px solid #A52A2A;
+    border-bottom: 2px solid #A52A2A;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    width: 320px;
+    height: 648px;
+    box-sizing: border-box;
+    overflow: hidden; /* 或 auto */
+}
+
+#content img {
+    width: 100%;
+    height: auto;
+    opacity: 0.5;
+}
+
+#content img#top {
+    margin-bottom: 20px;
+}
+
+#content img#bottom {
+    margin-top: 20px;
+}
+
+#content a {
+    color: #fff;
+    font: normal 700 20px 楷体;
+    text-decoration: none;
+}
+
+#content div {
+    width: 100%;
+    height: 60px;
+    margin: 50px 0;
+    text-align: center;
+    line-height: 60px;
+}
+
+#content .text-block {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    background-image: url('../../images/文本外框—红.png');
+}
+
+#content div:hover {
+    background-image: url('../../images/文本外框—棕.png');
+}
+
+#content2 {
+    display: block;
+    margin: 80px 50px 0 45px;
+    border: none;
+    border-radius: 15px;
+    width: 1035px;
+    height: 506px;
+    position: relative;
+    padding: 20px;
+    flex: 1;
+    background-color: floralwhite;
+    /*background-image: url('../../images/时间线背景.jpg'); /* 替换为你的图片路径 */
+    background-size: cover; /* 确保图片覆盖整个容器 */
+    background-position: center; /* 将图片居中 */
+}
+
+#content2::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px; /* 横线的高度 */
+    background-color: crimson; /* 横线的颜色 */
+    position: absolute;
+    bottom: -60px;
+    left: 0;
+}
+
+.timeline {
+    display: flex;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+/* 时间线样式 */
+.timeline-wrapper {
+    overflow-x: hidden;
+    white-space: nowrap;
+    margin: 0 0 30px 0;
+    padding: 20px 0;
+    height: 506px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    position: relative; /* 使滚动位置更可控 */
+}
+
+/* 时间线事件样式 */
+.timeline-event {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 200px; /* 默认宽度 */
+    max-width: 100%;
+    margin-top: 110px;
+    margin-bottom: 105px; /* 添加下边距，调整为合适的值 */
+}
+
+.timeline-event:first-child {
+    margin-left: 1100px; /* 调整为合适的值 */
+    top: 0;
+}
+
+.timeline-event:nth-child(even) {
+    align-self: flex-start; /* 偶数项左侧 */
+    margin-top: 220px;
+}
+
+.timeline-event:nth-child(odd) {
+    align-self: flex-end; /* 奇数项右侧 */
+    margin-bottom: 220px;
+}
+
+/* 保持文本框位置 */
+.timeline-event:nth-child(odd) .timeline-content {
+    top: 0; /* 调整为合适的值，确保文本框底部位置保持不变 */
+}
+
+.timeline-event:nth-child(even) .timeline-content {
+    bottom: 0; /* 调整为合适的值，确保文本框顶部位置保持不变 */
+}
+
+.timeline-circle {
+    width: 20px; /* 图片宽度 */
+    height: 20px; /* 图片高度 */
+    background-image: url('../../images/yuan-1.png'); /* 图片路径 */
+    background-size: cover; /* 确保图片覆盖圆点区域 */
+    background-repeat: no-repeat; /* 防止图片重复 */
+    position: relative; /* 保持相对定位 */
+    margin-bottom: 0; /* 根据需要调整 */
+}
+
+.timeline-event:nth-child(odd) .timeline-circle {
+    position: absolute;
+    bottom: 100%; /* 奇数项红点在文本框上方 */
+    margin-bottom: 0; /* 调整圆点与文本框的间距 */
+}
+
+.timeline-event:nth-child(even) .timeline-circle {
+    position: absolute;
+    top: 100%; /* 偶数项红点在文本框下方 */
+    margin-top: 0; /* 调整圆点与文本框的间距 */
+}
+
+/* 时间线内容样式 */
+.timeline-content {
+    background: crimson;
+    padding: 15px 20px;
+    border-radius: 5px;
+    position: absolute;
+    width: 100%; /* 设置宽度为 100% 或一个合理的值 */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    word-wrap: break-word; /* 允许长单词换行 */
+    overflow-wrap: break-word; /* 额外支持换行 */
+    white-space: normal; /* 确保文字正常换行 */
+    max-width: 200px; /* 限制宽度以便更好地换行 */
+    transition: background-color 0.3s ease;
+    color: #fff;
+}
+
+.timeline-content h2 {
+    margin: 0 0 5px;
+    font-size: 1.2em;
+}
+
+.timeline-content p {
+    margin: 0;
+}
+
+/* 文本框在悬停时变色 */
+.timeline-content:hover {
+    background-color: goldenrod;  /* 悬停时的背景颜色 */
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background: crimson;
+    z-index: 2;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .timeline-event {
+        width: 150px; /* 缩小宽度 */
+        margin: 0 10px; /* 调整间距 */
+    }
+}
+
+@media (max-width: 768px) {
+    .timeline-event {
+        width: 120px; /* 进一步缩小宽度 */
+        margin: 0 5px; /* 更小的间距 */
+    }
+
+    .timeline-wrapper {
+        padding: 10px 0; /* 减少内边距 */
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-event {
+        width: 100%; /* 让事件占满整行 */
+        margin: 10px 0; /* 上下间距 */
+    }
+
+    .timeline {
+        flex-direction: column; /* 垂直排列 */
+        align-items: center; /* 水平居中 */
+    }
+}
+
+/*底部*/
+footer {
+    background: #AD1717;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    /*position: fixed;*/
+    bottom: 0;
+    width: 100%;
+}

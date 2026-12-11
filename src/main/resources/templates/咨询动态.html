@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" th:href="@{/images/馆徽.png}" type="image/png">
+    <title>新四军军部旧址纪念馆</title>
+    <link rel="stylesheet" th:href="@{/css/咨询动态/咨询动态.css}">
+
+    <style>
+        /* 统一所有区域的样式为活动样式 */
+        .featured-section {
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #F8F9FA;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 为每个区域添加统一的边框样式 */
+        /*.featured-section::before {*/
+        /*    content: "";*/
+        /*    position: absolute;*/
+        /*    top: 0;*/
+        /*    left: 0;*/
+        /*    width: 4px;*/
+        /*    height: 100%;*/
+        /*    background-color: #C8102E; !* 统一使用红色作为边框颜色 *!*/
+        /*}*/
+
+        .section-title {
+            color: #C8102E;
+            font-size: 24px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #C8102E;
+            padding-bottom: 5px;
+        }
+
+        /* 统一所有项目的样式 */
+        .content-item {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .content-item h3 {
+            color: #C8102E;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .content-item p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .more-link-container {
+            text-align: right;
+        }
+
+        .more-link {
+            display: inline-block;
+            background-color: #C8102E;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .more-link:hover {
+            background-color: #8B0000;
+        }
+
+        /* 轮播图样式 */
+        .image-carousel-container {
+            position: relative;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .image-carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+        }
+
+        .carousel-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .carousel-indicator.active {
+            background-color: white;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="x-front">
+        <a th:href="@{/}" class="logo"><img th:src="@{/images/馆徽.png}" alt="新四军军部旧址纪念馆馆徽"></a>
+        <ul>
+            <li><a th:href="@{/}">泾县·云岭</a></li>
+            <li><a th:href="@{/}">新四军军部旧址纪念馆</a></li>
+        </ul>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a th:href="@{/}">首页</a></li>
+            <li><a th:href="@{/li-shi-yan-ge}">本馆概况</a></li>
+            <li><a th:href="@{/user/list-zixun}">咨讯动态</a></li>
+            <li><a th:href="@{/jiao-yu-huo-dong}">教育活动</a></li>
+            <li><a th:href="@{/xuan-chuan-ying-xiang}">宣传影像</a></li>
+            <li><a th:href="@{/zai-xian-liu-yan}">在线留言</a></li>
+            <li><a th:href="@{/dao-hang-ye}">导航地图</a></li>
+            <li><a th:href="@{/admin-panel}">管理员界面</a></li>
+        </ul>
+    </nav>
+</header>
+
+<nav id="verticalNav">
+    <ul class="nav-list">
+        <li><a href="#latest-activities" class="nav-item">最新活动</a></li>
+        <li><a href="#notices" class="nav-item">政要通知</a></li>
+        <li><a href="#articles" class="nav-item">红色文萃</a></li>
+    </ul>
+    <div class="collapse-btn" title="点击收起导航栏" data-collapse-text="收起">
+        <i class="collapse-icon">&lt;</i>
+    </div>
+</nav>
+
+<div class="responsive-image-container">
+    <img th:src="@{/images/bigdoor.png}" alt="新四军军部旧址纪念馆大门图片" class="responsive-image" />
+</div>
+
+<main>
+    <!-- 最新活动区域 -->
+    <section id="latest-activities" class="featured-section">
+        <h2 class="section-title">最新活动</h2>
+
+        <!-- 移除了多余的activity-content嵌套 -->
+        <div class="activity-content">
+            <div th:each="activity, stat : ${activities}" th:if="${stat.index < 3}" class="content-item">
+                <div class="content-details">
+                    <a th:href="@{/user/latest-activity/{id}(id=${activity.id})}">
+                    <h3 th:text="${activity.title}"></h3>
+                    <p th:text="${activity.description}">
+                    </p>
+                    </a>
+                </div>
+            </div>
+
+            <div th:if="${activities == null or activities.isEmpty()}" class="no-content">
+                <p>暂无最新活动信息</p>
+            </div>
+
+            <div class="more-link-container">
+                <a href="/user/latest-activity" class="more-link">查看更多</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 政策通知区域 -->
+    <section id="notices" class="featured-section">
+        <h2 class="section-title">政要通知</h2>
+        <div class="activity-content">
+            <!-- 动态渲染前3条政要通知 -->
+            <div th:each="notice, stat : ${politicalNotices}" th:if="${stat.index < 3}" class="content-item">
+                <div class="content-details">
+                    <a th:href="@{/user/political-notice/{id}(id=${notice.id})}">
+                    <h3 th:text="${notice.title}"></h3>
+                    <p th:text="${notice.description}">
+                    </p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 空数据提示 -->
+            <div th:if="${politicalNotices == null or politicalNotices.isEmpty()}" class="no-content">
+                <p>暂无政要通知信息</p>
+            </div>
+
+            <div class="more-link-container">
+                <a href="/user/political-notice" class="more-link">查看更多</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 红色文萃区域 -->
+    <section id="articles" class="featured-section">
+        <h2 class="section-title">红色文萃</h2>
+        <div class="section-content">
+            <!-- 动态渲染前3条红色文萃 -->
+            <div th:each="article, stat : ${redArticles}" th:if="${stat.index < 3}" class="content-item">
+
+                <div class="content-details">
+                    <a th:href="@{/user/red-articles/{id}(id=${article.id})}">
+                    <h3 th:text="${article.title}"></h3>
+                    <p th:text="${article.description}">
+                    </p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 空数据提示 -->
+            <div th:if="${redArticles == null or redArticles.isEmpty()}" class="no-content">
+                <p>暂无红色文萃信息</p>
+            </div>
+
+            <div class="more-link-container">
+                <a href="/user/red-articles" class="more-link">查看更多</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2024 新四军军部旧址纪念馆. 安徽师范大学</p>
+</footer>
+<script>
+    window.addEventListener('load', function () {
+        // 最新活动轮播图逻辑
+        let carouselImages = document.querySelectorAll('.image-carousel .carousel-image');
+        let indicators = document.querySelectorAll('.carousel-indicator');
+        let prevButton = document.querySelector('.prev');
+        let nextButton = document.querySelector('.next');
+        let currentIndex = 0;
+
+        if (carouselImages.length === 0) {
+            document.querySelector('.image-carousel-container').style.display = 'none';
+        }
+
+        function cycleImages(direction) {
+            carouselImages.forEach((image) => {
+                image.classList.remove('active');
+            });
+            indicators.forEach((indicator) => {
+                indicator.classList.remove('active');
+            });
+
+            if (direction === 'next') {
+                currentIndex = (currentIndex + 1) % carouselImages.length;
+            } else if (direction === 'prev') {
+                currentIndex = (currentIndex - 1 + carouselImages.length) % carouselImages.length;
+            }
+
+            carouselImages[currentIndex].classList.add('active');
+            indicators[currentIndex].classList.add('active');
+        }
+
+        setInterval(() => cycleImages('next'), 5000);
+
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentIndex = index;
+                cycleImages();
+            });
+        });
+
+        prevButton.addEventListener('click', () => cycleImages('prev'));
+        nextButton.addEventListener('click', () => cycleImages('next'));
+
+        // 初始化第一张图片为active
+        if (carouselImages.length > 0) {
+            carouselImages[0].classList.add('active');
+            indicators[0].classList.add('active');
+        }
+    });
+
+    window.addEventListener('load', setCarouselHeight);
+    window.addEventListener('resize', setCarouselHeight);
+
+    function setCarouselHeight() {
+        const activityContentHeight = document.querySelector('.activity-content').offsetHeight;
+        const carouselContainer = document.querySelector('.image-carousel-container');
+        if (carouselContainer) {
+            carouselContainer.style.height = `${activityContentHeight}px`;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var collapseBtn = document.querySelector('.collapse-btn');
+        var verticalNav = document.getElementById('verticalNav');
+        var navList = document.querySelector('.nav-list');
+        var initialWidth = 60;
+        var isNavCollapsed = false;
+
+        collapseBtn.addEventListener('click', function () {
+            isNavCollapsed = !isNavCollapsed;
+
+            var icon = this.querySelector('.collapse-icon');
+            icon.textContent = isNavCollapsed ? '>' : '<';
+
+            var newCollapseText = isNavCollapsed ? '展开' : '收起';
+            this.setAttribute('data-collapse-text', newCollapseText);
+            this.setAttribute('title', '点击' + newCollapseText + '导航栏');
+
+            verticalNav.style.width = isNavCollapsed ? '30px' : initialWidth + 'px';
+            verticalNav.style.transition = 'width 0.3s ease';
+            if (isNavCollapsed) {
+                navList.style.opacity = '0';
+                navList.style.pointerEvents = 'none';
+            } else {
+                navList.style.opacity = '1';
+                navList.style.pointerEvents = 'auto';
+            }
+        });
+
+        document.querySelectorAll('.nav-item').forEach(function (item) {
+            item.addEventListener('click', function (event) {
+                event.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    });
+</script>
+</body>
+
+</html>

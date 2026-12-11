@@ -1,0 +1,167 @@
+a {
+    color: #262626;
+    text-decoration: none;
+}
+
+.box_big {
+    margin: 0 auto;
+
+    width: 1200px;
+    /* background-color: pink; */
+}
+
+.box_big::before,
+.box_big::after {
+    content: '';
+    display: block;
+}
+
+.box_big::after {
+    clear: both;
+}
+
+.box_big .guide {
+    margin-bottom: 25px;
+
+    padding-top: 30px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.box_big .theme {
+    margin: 0 auto;
+
+    width: 300px;
+    height: 100px;
+    /* background-color: pink; */
+
+    font: normal 700 35px 宋体;
+    text-align: center;
+    line-height: 100px;
+}
+
+.box_big .box_small {
+    width: 100%;
+    height: 180px;
+    /* background-color: skyblue; */
+
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.box_small .content_left {
+    display: inline-block;
+    margin: 30px 0 30px 30px;
+
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+
+    width: 1000px;
+    height: 120px;
+    /* background-color: skyblue; */
+    overflow: hidden;
+}
+
+.box_small .content_right {
+    display: inline-block;
+    /* margin-top: -20px; */
+
+    width: 160px;
+    height: 120px;
+    /* background-color: skyblue; */
+    overflow: hidden;
+}
+
+.content_right .more {
+    width: 100%;
+    height: 60px;
+
+    text-align: center;
+    line-height: 60px;
+    /* background-color: green; */
+}
+
+.more {
+    background-size: cover;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    background-image: url('../../images/文本外框—红.png');
+}
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: #af0e0e;
+    padding: 2px 0;
+    display: flex;
+    /*元素平均分配空间*/
+    justify-content: space-between;
+    /*上下居中*/
+    align-items: center;
+    /*位置相对固定*/
+    position: relative;
+    /*z-index: 10;*/
+}
+/*导航栏，左边logo*/
+.x-front {
+    margin-top: 2px;
+    display: flex;
+    /*前缀没有*/
+    list-style: none;
+    margin-left: 30px;
+}
+.x-front img{
+    width: 70px;
+}
+.x-front ul li {
+    margin: 0 -30px;
+    list-style: none;
+    text-align: center;
+}
+.x-front ul li a {
+    text-decoration: none;
+    font-size: 1.20em;
+    color: white;
+    font-family: 华文新魏, Arial, sans-serif ;
+}
+/*导航栏，右边文字*/
+nav {
+    margin-right: 30px;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-family: 华文中宋, Arial, sans-serif;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 18px;
+}
+nav a:hover{
+    color: #fcd854;
+
+    /*background:#570d02;*/
+    display: block;
+}
+
+/*底部*/
+footer {
+    background: #AD1717;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    /*position: fixed;*/
+    bottom: 0;
+    width: 100%;
+}

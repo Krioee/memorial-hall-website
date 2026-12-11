@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--   改变浏览器logo -->
+    <title>新四军军部旧址纪念馆</title>
+    <link rel="stylesheet" href="../../css/首页/首页.css">
+    <link rel="stylesheet" href="../../css/导航地图/详情页2.css">
+    <link rel="icon" href="../../images/馆徽.png" type="image/png">
+</head>
+<script>
+    // 等待DOM加载完成
+    document.addEventListener('DOMContentLoaded', function () {
+        // 获取所有的文本元素
+        var texts = document.querySelectorAll('.text');
+
+        // 初始化文本状态
+        texts.forEach(function (text) {
+            text.classList.remove('clicked');
+        });
+
+        texts.forEach(function (text) {
+            // 鼠标悬浮时添加hovered类
+            text.addEventListener('mouseover', function () {
+                this.classList.add('hovered');
+            });
+            // 鼠标离开时移除hovered类
+            text.addEventListener('mouseout', function () {
+                this.classList.remove('hovered');
+            });
+            // 点击事件
+            text.addEventListener('click', function () {
+                // 重置所有文本的clicked类
+                texts.forEach(function (item) {
+                    if (item !== this) {
+                        item.classList.remove('clicked');
+                    }
+                }.bind(this));
+
+                // 给被点击的文本添加clicked类
+                this.classList.toggle('clicked');
+            });
+        });
+    });
+</script>
+
+<body>
+    <div class="container1">
+        <a href="../首页/首页.html" style="text-decoration: none">
+            <div class="text">首页</div>
+        </a>
+        <div class="text1">&nbsp&nbsp-&nbsp&nbsp</div>
+        <a href="time.html" style="text-decoration: none">
+            <div class="text">通知公告</div>
+        </a>
+
+    </div>
+    <div class="container2">
+        <div class="content1">
+            <h1 style="font-size: 50px">18</h1>
+            <p style="margin-top: -20px">2024/07</p>
+            <img src="../../images/yuan-1.png" style="margin-top:50px;width: 50px;height: 50px;">
+            <img src="../../images/yuan-1.png" style="width: 50px;height: 50px;">
+            <img src="../../images/yuan-1.png" style="width: 50px;height: 50px;">
+            <img src="../../images/yuan-1.png" style="width: 50px;height: 50px;">
+            <img src="../../images/yuan-1.png" style="width: 50px;height: 50px;">
+        </div>
+        <div class="content3"> </div>
+        <div class="content2">
+            <h1>新四军军部旧址纪念馆景区满意度问卷调查，等您来参与！
+            </h1>
+            <div class="image">
+                <img src="../../images/wen-5.png" style="height: 15px;width: 300px;margin-left: -9px;">
+            </div>
+            <p>尊敬的游客朋友：
+                您好！为了更好地了解游客需求，进一步提升景区服务品质，提高景区的管理水平，希望能占用您几分钟的时间来帮助我们完成这份问卷。本问卷采取不记名方式填写，完全不对外公开，敬请放心。
+                感谢您对我们工作的配合与支持！
+            </p>
+            <img src="../../images/调查表.jpg" style="margin-top:30px;width: 400px;height: 500px;">
+            <h3 style="text-align: center;">扫描二维码填写调查问卷</h3>
+        </div>
+
+    </div>
+</body>
+
+</html>

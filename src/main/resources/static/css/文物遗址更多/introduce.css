@@ -1,0 +1,118 @@
+.div1{
+    height: 600px;
+    display: flex;
+    background: #AD1717;
+}
+.div1left{
+    flex:0.7;
+}
+.div1left img{
+    width: 80%;
+    height: 80%;
+    padding-left: 40px;
+    padding-top: 40px;
+}
+.div1right{
+    flex: 1.3;
+}
+.div1right h1{
+    text-align: center;
+    padding-top: 40px;
+    color: white;
+    font-family: 华文楷体, Arial, sans-serif;
+}
+.div1right h3{
+    padding-left: 40px;
+    font-family: 华文楷体, Arial, sans-serif;
+    color: white;
+    padding-right: 80px;
+}
+.div3{
+    height: 100px;
+    display: flex;
+
+}
+.div3left{
+    flex: 2;
+}
+
+.div3left img{
+    height: 70%;
+    width: 40%;
+    padding-left: 300px;
+    padding-top: 10px;
+}
+.div3content{
+    flex: 1;
+}
+.div3content h1{
+    color: #AD1717;
+    font-family: 华文楷体, Arial, sans-serif;
+    text-align: center;
+    padding-top: 10px;
+    font-size: 40px;
+}
+.div3right{
+    flex: 2;
+}
+.div3right img{
+    height: 70%;
+    width: 40%;
+    padding-left: 40px;
+    padding-top: 10px;
+}
+.div2{
+    height: 1600px;
+    width: 100%;
+    display: flex;
+
+}
+.div2left{
+    flex: 1;
+    height: 100%;
+    padding-left: 40px;
+}
+.div2left1{
+    background-color: #fff;
+    border: 1px solid #ddd; /* 卡片边框 */
+    border-radius: 10px; /* 卡片圆角 */
+    overflow: hidden; /* 防止内容溢出 */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* 卡片阴影 */
+    max-width: 450px; /* 卡片最大宽度 */
+    margin: 20px;
+    height: 500px;
+
+}
+.image-container {
+
+    display: inline-block; /* 使容器可以响应 :hover 事件 */
+}
+.card-image {
+
+    height: 420px; /* 图片高度自适应 */
+
+    width: 100%; /* 图片宽度，可以根据实际情况调整 */
+    transition: transform 0.3s ease; /* 平滑过渡效果 */
+    display: block; /* 确保图片不添加额外的空间 */
+    /* 设置 transform-origin 以图片中心为放大点 */
+    transform-origin: center center;
+}
+.card-image:hover {
+    transform: scale(1.5); /* 鼠标悬停时放大图片，这里放大到原大小的1.1倍 */
+}
+.card-content {
+    padding: 15px; /* 卡片内容内边距 */
+}
+.card-text {
+    font-size: 1em; /* 文本字体大小 */
+    color: #666; /* 文本颜色 */
+    text-align: center;
+}
+
+.div2content{
+    flex: 1;
+}
+.div2right{
+    flex: 1;
+}
+

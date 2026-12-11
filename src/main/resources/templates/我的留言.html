@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/馆徽.png" type="image/png">
+    <title>我的留言 - 新四军军部旧址纪念馆</title>
+    <link rel="stylesheet" href="/css/首页/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF3B30',
+                        secondary: '#FF9500',
+                        accent: '#FFF6E6',
+                        dark: '#1D1D1F',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .message-card {
+                transition: all 0.3s ease;
+            }
+            .message-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(255, 59, 48, 0.1), 0 10px 10px -5px rgba(255, 59, 48, 0.04);
+            }
+            .message-card.deleted {
+                opacity: 0.6;
+                background-color: #f9f9f9;
+            }
+            .pagination-item {
+                @apply px-3 py-1 rounded-md text-gray-700 hover:bg-primary/10 hover:text-primary transition-colors duration-200;
+            }
+            .pagination-item.active {
+                @apply bg-primary text-white font-medium;
+            }
+            .pagination-item.disabled {
+                @apply opacity-50 cursor-not-allowed hover:bg-transparent hover:text-gray-700;
+            }
+            .animate-shake {
+                animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            }
+            @keyframes shake {
+                10%, 90% { transform: translateX(-1px); }
+                20%, 80% { transform: translateX(2px); }
+                30%, 50%, 70% { transform: translateX(-3px); }
+                40%, 60% { transform: translateX(3px); }
+            }
+            .deleted-badge {
+                @apply bg-gray-100 text-gray-800 line-through;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-accent to-white min-h-screen">
+    <!-- 顶部导航 -->
+    <header>
+        <div class="x-front">
+            <a href="/" class="logo"><img src="/images/馆徽.png"></a>
+            <ul>
+                <li><a href="/">泾县·云岭</a></li>
+                <li><a href="/">新四军军部部旧址旧址纪念馆</a></li>
+            </ul>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="/">首页</a></li>
+                <li><a href="/li-shi-yan-ge">本馆概况</a></li>
+                <li><a href="/zi-xun-dong-tai">咨讯动态</a></li>
+                <li><a href="/jiao-yu-huo-dong">教育活动</a></li>
+                <li><a href="/xuan-chuan-ying-xiang">宣传影像</a></li>
+                <li><a href="/zai-xian-liu-yan">在线留言</a></li>
+                <li><a href="/dao-hang-ye">导航地图</a></li>
+                <li><a href="/admin-panel">管理员界面</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 pt-24 pb-16">
+        <section class="max-w-4xl mx-auto">
+            <!-- 页面标题 -->
+            <div class="mb-10 text-center">
+                <h1 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-3">我的留言</h1>
+                <p class="text-gray-600">管理您的所有留言，您可以查看和删除自己的留言</p>
+            </div>
+
+            <!-- 返回按钮 -->
+            <div class="mb-8">
+                <a href="/zai-xian-liu-yan"
+                    class="inline-flex items-center text-primary hover:text-primary/80 transition-colors">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    返回留言板
+                </a>
+            </div>
+
+            <!-- 留言列表 -->
+            <div id="my-messages-container" class="space-y-6">
+                <!-- 留言会通过JavaScript动态添加 -->
+            </div>
+
+            <!-- 空状态 -->
+            <div id="empty-state" class="hidden text-center py-20">
+                <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-comment-o text-gray-400 text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-medium text-gray-500 mb-2">您还没有任何留言</h3>
+                <p class="text-gray-400 mb-6">去留言板发表您的第一条留言吧</p>
+                <a href="/zai-xian-liu-yan"
+                    class="px-6 py-3 bg-primary text-white font-medium rounded-lg shadow-lg hover:bg-primary/90 transition-all duration-300 inline-flex items-center">
+                    <i class="fa fa-pencil mr-2"></i>去留言
+                </a>
+            </div>
+
+            <!-- 加载状态 -->
+            <div id="loading-state" class="text-center py-20">
+                <div
+                    class="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin mx-auto mb-4">
+                </div>
+                <p class="text-gray-600">正在加载您的留言...</p>
+            </div>
+
+            <!-- 分页控制 -->
+            <div id="pagination-container" class="mt-12 flex justify-center hidden">
+                <div class="flex items-center space-x-4 flex-wrap justify-center">
+                    <div class="flex items-center text-sm text-gray-600">
+                        每页显示:
+                        <select id="page-size-selector"
+                            class="ml-2 border rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary">
+                            <option value="10" selected>10条</option>
+                            <option value="20">20条</option>
+                            <option value="50">50条</option>
+                        </select>
+                    </div>
+
+                    <nav class="inline-flex rounded-md shadow-sm" aria-label="Pagination">
+                        <a href="#" id="prev-page" class="pagination-item disabled">
+                            <i class="fa fa-chevron-left"></i>
+                        </a>
+                        <div id="page-numbers" class="flex"></div>
+                        <a href="#" id="next-page" class="pagination-item">
+                            <i class="fa fa-chevron-right"></i>
+                        </a>
+                    </nav>
+
+                    <div class="flex items-center ml-4">
+                        <span class="text-sm text-gray-600 mr-2">前往:</span>
+                        <input type="number" id="page-jump-input" min="1" max="1" value="1"
+                            class="w-12 border rounded px-2 py-1 text-center focus:outline-none focus:ring-1 focus:ring-primary">
+                        <button id="page-jump-button"
+                            class="ml-2 px-3 py-1 bg-primary text-white rounded hover:bg-primary/90 transition-colors">
+                            跳转
+                        </button>
+                    </div>
+
+                    <div class="text-sm text-gray-600 ml-4">
+                        共 <span id="total-pages" class="font-medium">1</span> 页
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-comments text-primary text-xl"></i>
+                        <span class="text-xl font-bold">留言板</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">分享你的想法和感受</p>
+                </div>
+
+                <!-- 联系信息 -->
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start space-x-2 mb-2">
+                        <i class="fa fa-phone text-primary"></i>
+                        <span>联系电话：0563-5900706</span>
+                    </div>
+                    <div class="flex items-center justify-center justify-center md:justify-start space-x-2 mb-2">
+                        <i class="fa fa-envelope text-primary"></i>
+                        <span>邮箱：N4A1941@163.com</span>
+                    </div>
+                    <div class="text-sm text-gray-400">
+                        开放时间：8:30--16:30（16:00停止入场）秋冬季<br>
+                        8:00--17:00（16:30停止入场）春夏季
+                    </div>
+                </div>
+
+                <!-- 微信公众号二维码 -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-white p-2 rounded-md-md shadow-lg">
+                        <img src="/images/wechat-qrcode.jpg" alt="新四军四军军军部旧址纪念馆微信公众号二维码"
+                            class="w-28 h-28 object-contain">
+                    </div>
+                    <span class="mt-2 text-sm">微信公众号</span>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-6 text-center text-gray-400 mt-6">
+                <p>© 2025 新四军四军军军部旧址纪念馆. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 成功提示 -->
+    <div id="success-toast"
+        class="fixed bottom-8 right-8 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-500 flex items-center">
+        <i class="fa fa-check-circle mr-2"></i>
+        <span>操作成功</span>
+    </div>
+
+    <!-- 错误提示 -->
+    <div id="error-toast"
+        class="fixed bottom-8 right-8 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-500 flex items-center">
+        <i class="fa fa-exclamation-circle mr-2"></i>
+        <span>操作失败，请稍后再试</span>
+    </div>
+
+    <script>
+        // 全局配置：自动在fetch请求中添加用户Token
+        const originalFetch = window.fetch;
+        window.fetch = function (...args) {
+            let [resource, config] = args;
+
+            if (!config) {
+                config = {};
+            }
+
+            if (!config.headers) {
+                config.headers = {};
+            }
+
+            // 从localStorage获取userToken并添加到请求头
+            const userToken = localStorage.getItem('userToken');
+            if (userToken) {
+                config.headers['Usertoken'] = userToken;
+            }
+
+            return originalFetch(resource, config);
+        };
+
+        // DOM元素
+        const messagesContainer = document.getElementById('my-messages-container');
+        const emptyState = document.getElementById('empty-state');
+        const loadingState = document.getElementById('loading-state');
+        const successToast = document.getElementById('success-toast');
+        const errorToast = document.getElementById('error-toast');
+        const navbar = document.querySelector('nav');
+        const paginationContainer = document.getElementById('pagination-container');
+        const prevPageBtn = document.getElementById('prev-page');
+        const nextPageBtn = document.getElementById('next-page');
+        const pageNumbersContainer = document.getElementById('page-numbers');
+        const pageSizeSelector = document.getElementById('page-size-selector');
+        const pageJumpInput = document.getElementById('page-jump-input');
+        const pageJumpButton = document.getElementById('page-jump-button');
+        const totalPagesElement = document.getElementById('total-pages');
+
+        // API基础URL
+        const API_BASE_URL = '';
+
+        // 分页状态
+        const pagination = {
+            currentPage: 1,
+            pageSize: 10,
+            totalPages: 1,
+            totalItems: 0
+        };
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 从URL参数获取分页信息
+            const params = new URLSearchParams(window.location.search);
+            const pageParam = params.get('page');
+            const pageSizeParam = params.get('pageSize');
+
+            if (pageParam && !isNaN(pageParam) && parseInt(pageParam) > 0) {
+                pagination.currentPage = parseInt(pageParam);
+                pageJumpInput.value = pagination.currentPage;
+            }
+
+            if (pageSizeParam && !isNaN(pageSizeParam) && [10, 20, 50].includes(parseInt(pageSizeParam))) {
+                pagination.pageSize = parseInt(pageSizeParam);
+                pageSizeSelector.value = pagination.pageSize;
+            }
+
+            // 从后端获取当前用户的留言
+            fetchMyMessages();
+
+            // 滚动时导航栏样式变化
+            window.addEventListener('scroll', () => {
+                if (navbar) {
+                    if (window.scrollY > 10) {
+                        navbar.classList.add('py-2');
+                        navbar.classList.remove('py-3');
+                    } else {
+                        navbar.classList.add('py-3');
+                        navbar.classList.remove('py-2');
+                    }
+                }
+            });
+
+            // 分页导航事件
+            prevPageBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (pagination.currentPage > 1) {
+                    pagination.currentPage--;
+                    pageJumpInput.value = pagination.currentPage;
+                    updateUrl();
+                    fetchMyMessages();
+                }
+            });
+
+            nextPageBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (pagination.currentPage < pagination.totalPages) {
+                    pagination.currentPage++;
+                    pageJumpInput.value = pagination.currentPage;
+                    updateUrl();
+                    fetchMyMessages();
+                }
+            });
+
+            // 每页显示数量变化事件
+            pageSizeSelector.addEventListener('change', (e) => {
+                pagination.pageSize = parseInt(e.target.value);
+                pagination.currentPage = 1; // 重置到第一页
+                pageJumpInput.value = 1;
+                updateUrl();
+                fetchMyMessages();
+            });
+
+            // 页码跳转事件
+            pageJumpButton.addEventListener('click', () => {
+                const pageNum = parseInt(pageJumpInput.value);
+                if (pageNum >= 1 && pageNum <= pagination.totalPages) {
+                    pagination.currentPage = pageNum;
+                    updateUrl();
+                    fetchMyMessages();
+                } else {
+                    showErrorToast(`请输入1-${pagination.totalPages}之间的页码`);
+                }
+            });
+
+            // 页码输入框按回车键跳转
+            pageJumpInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    pageJumpButton.click();
+                }
+            });
+        });
+
+        // 从后端获取当前用户的留言
+        function fetchMyMessages() {
+            // 显示加载状态
+            loadingState.classList.remove('hidden');
+            messagesContainer.classList.add('hidden');
+            emptyState.classList.add('hidden');
+            paginationContainer.classList.add('hidden');
+
+            const url = `${API_BASE_URL}/user/message-board/page?pageNum=${pagination.currentPage}&pageSize=${pagination.pageSize}`;
+            console.log('请求URL:', url);
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        if (response.status === 401) {
+                            // 未登录状态
+                            throw new Error('请先登录后查看您的留言');
+                        }
+                        throw new Error('获取您的留言失败');
+                    }
+                    return response.json();
+                })
+                .then(result => {
+                    const { total, pageNum, pageSize, current, records } = result.data;
+                    pagination.currentPage = current;
+                    pagination.pageSize = pageNum;
+                    pagination.totalItems = total;
+                    pagination.totalPages = pageSize;
+
+                    // 更新总页数显示
+                    totalPagesElement.textContent = pagination.totalPages;
+                    pageJumpInput.max = pagination.totalPages;
+
+                    // 隐藏加载状态
+                    loadingState.classList.add('hidden');
+
+                    if (records.length === 0) {
+                        // 显示空状态
+                        emptyState.classList.remove('hidden');
+                    } else {
+                        // 显示留言和分页
+                        messagesContainer.classList.remove('hidden');
+                        renderMessages(records);
+
+                        if (pagination.totalPages > 1) {
+                            paginationContainer.classList.remove('hidden');
+                            renderPagination();
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('获取您的留言失败:', error);
+                    loadingState.classList.add('hidden');
+
+                    // 显示错误消息和空状态的跳转按钮
+                    emptyState.classList.remove('hidden');
+                    emptyState.querySelector('h3').textContent = '获取留言失败';
+                    emptyState.querySelector('p').textContent = error.message;
+                });
+        }
+
+        // 渲染留言列表 - 根据状态值判断是否删除
+        function renderMessages(messages) {
+            // 清空容器
+            messagesContainer.innerHTML = '';
+
+            // 渲染每条留言
+            messages.forEach(message => {
+                // 核心修改：判断状态值是否为3来确定是否已删除
+                const isDeleted = message.status === 3;
+
+                const messageCard = document.createElement('div');
+                // 根据删除状态添加特殊样式
+                const cardClasses = isDeleted ?
+                    'message-card bg-white rounded-xl shadow-lg p-6 border-l-4 border-gray-400 deleted' :
+                    'message-card bg-white rounded-xl shadow-lg p-6 border-l-4 border-secondary';
+
+                messageCard.className = cardClasses;
+                messageCard.setAttribute('data-id', message.id);
+
+                const headerElement = document.createElement('div');
+                headerElement.className = 'flex justify-between items-start mb-4';
+
+                const nameElement = document.createElement('h4');
+                nameElement.className = 'font-bold text-lg text-dark flex items-center';
+
+                // 显示完整邮箱（因为是用户自己的留言）
+                nameElement.innerHTML = `
+                    <i class="fa fa-user ${isDeleted ? 'text-gray-400' : 'text-secondary'} mr-2"></i>
+                    <span>${message.email}</span>
+                `;
+
+                const actionsElement = document.createElement('div');
+                actionsElement.className = 'flex space-x-2';
+
+                // 删除按钮 - 只有未删除的留言才显示
+                if (!isDeleted) {
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'text-red-500 hover:text-red-700 transition-colors';
+                    deleteBtn.innerHTML = '<i class="fa fa-trash-o"></i> 删除';
+                    deleteBtn.addEventListener('click', () => {
+                        if (confirm('确定要删除这条留言吗？删除后仍会显示在您的列表中，但会标记为已删除。')) {
+                            deleteMessage(message.id, messageCard);
+                        }
+                    });
+                    actionsElement.appendChild(deleteBtn);
+                } else {
+                    // 已删除的留言显示"已删除"标签
+                    const deletedLabel = document.createElement('span');
+                    deletedLabel.className = 'px-2 py-1 bg-gray-200 text-gray-800 text-xs rounded-full flex items-center';
+                    deletedLabel.innerHTML = '<i class="fa fa-trash-o mr-1"></i> 已删除';
+                    actionsElement.appendChild(deletedLabel);
+                }
+
+                headerElement.appendChild(nameElement);
+                headerElement.appendChild(actionsElement);
+
+                const contentElement = document.createElement('p');
+                // 已删除留言内容添加删除线
+                const contentClasses = isDeleted ?
+                    'text-gray-700 mb-4 leading-relaxed line-through' :
+                    'text-gray-700 mb-4 leading-relaxed';
+                contentElement.className = contentClasses;
+                contentElement.textContent = message.content;
+
+                const footerElement = document.createElement('div');
+                footerElement.className = 'flex justify-between items-center text-sm text-gray-500 pt-4 border-t border-gray-100';
+
+                const timeElement = document.createElement('span');
+                timeElement.innerHTML = `<i class="fa fa-clock-o mr-1"></i> ${formatDateTime(message.created_at)}`;
+
+                // 留言状态
+                const statusElement = document.createElement('span');
+                if (isDeleted) {
+                    statusElement.className = 'px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full deleted-badge';
+                    statusElement.textContent = '已删除';
+                } else {
+                    statusElement.className = 'px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full';
+                    statusElement.textContent = '已发布';
+                }
+
+                footerElement.appendChild(timeElement);
+                footerElement.appendChild(statusElement);
+
+                messageCard.appendChild(headerElement);
+                messageCard.appendChild(contentElement);
+                messageCard.appendChild(footerElement);
+
+                messagesContainer.appendChild(messageCard);
+            });
+        }
+
+        // 渲染分页控件
+        function renderPagination() {
+            // 清空页码容器
+            pageNumbersContainer.innerHTML = '';
+
+            // 更新上一页按钮状态
+            if (pagination.currentPage <= 1) {
+                prevPageBtn.classList.add('disabled');
+            } else {
+                prevPageBtn.classList.remove('disabled');
+            }
+
+            // 更新下一页按钮状态
+            if (pagination.currentPage >= pagination.totalPages) {
+                nextPageBtn.classList.add('disabled');
+            } else {
+                nextPageBtn.classList.remove('disabled');
+            }
+
+            // 计算显示的页码范围
+            let startPage = Math.max(1, pagination.currentPage - 2);
+            let endPage = Math.min(pagination.totalPages, startPage + 4);
+
+            // 调整起始页码，确保显示5个页码
+            if (endPage - startPage < 4 && startPage > 1) {
+                startPage = Math.max(1, endPage - 4);
+            }
+
+            // 添加第一页按钮
+            if (startPage > 1) {
+                addPageNumber(1);
+                if (startPage > 2) {
+                    addEllipsis();
+                }
+            }
+
+            // 添加中间页码
+            for (let i = startPage; i <= endPage; i++) {
+                addPageNumber(i);
+            }
+
+            // 添加最后一页按钮
+            if (endPage < pagination.totalPages) {
+                if (endPage < pagination.totalPages - 1) {
+                    addEllipsis();
+                }
+                addPageNumber(pagination.totalPages);
+            }
+        }
+
+        // 添加页码按钮
+        function addPageNumber(pageNum) {
+            const pageLink = document.createElement('a');
+            pageLink.href = '#';
+            pageLink.className = `pagination-item ${pageNum === pagination.currentPage ? 'active' : ''}`;
+            pageLink.textContent = pageNum;
+
+            pageLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (pageNum !== pagination.currentPage) {
+                    pagination.currentPage = pageNum;
+                    pageJumpInput.value = pageNum;
+                    updateUrl();
+                    fetchMyMessages();
+                }
+            });
+
+            pageNumbersContainer.appendChild(pageLink);
+        }
+
+        // 添加省略号
+        function addEllipsis() {
+            const ellipsis = document.createElement('span');
+            ellipsis.className = 'pagination-item';
+            ellipsis.textContent = '...';
+            ellipsis.style.pointerEvents = 'none';
+
+            pageNumbersContainer.appendChild(ellipsis);
+        }
+
+        // 更新URL参数
+        function updateUrl() {
+            const params = new URLSearchParams();
+            if (pagination.currentPage > 1) {
+                params.set('page', pagination.currentPage);
+            }
+            if (pagination.pageSize !== 10) {
+                params.set('pageSize', pagination.pageSize);
+            }
+
+            const newUrl = `${window.location.pathname}?${params.toString()}`;
+            history.pushState(null, '', newUrl);
+        }
+
+        // 删除留言 - 修改为删除成功后刷新列表
+        function deleteMessage(messageId, messageCard) {
+            // 先显示加载状态在按钮上
+            const deleteBtn = messageCard.querySelector('.text-red-500');
+            if (deleteBtn) {
+                deleteBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> 处理中';
+                deleteBtn.disabled = true;
+                deleteBtn.classList.add('opacity-70', 'cursor-not-allowed');
+            }
+
+            fetch(`${API_BASE_URL}/user/message-board/delete/${messageId}`, {
+                method: 'PUT',
+                body: new FormData()
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('删除留言失败');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.code === 1) {
+                        showSuccessToast('留言已成功删除');
+
+                        console.log('删除成功:', data);
+                        // 删除成功后刷新列表
+                        setTimeout(() => {
+                            fetchMyMessages();
+                        }, 800); // 延迟刷新，让用户有时间看到成功提示
+                    } else {
+                        throw new Error(data.msg || '删除失败');
+                    }
+                })
+                .catch(error => {
+                    console.error('删除留言失败:', error);
+                    showErrorToast(error.message || '删除失败，请稍后再试');
+
+                    // 恢复按钮状态
+                    if (deleteBtn) {
+                        deleteBtn.innerHTML = '<i class="fa fa-trash-o"></i> 删除';
+                        deleteBtn.disabled = false;
+                        deleteBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    }
+                });
+        }
+
+        // 显示成功提示
+        function showSuccessToast(message = '操作成功') {
+            // 更新提示消息
+            successToast.querySelector('span').textContent = message;
+
+            successToast.classList.remove('translate-y-20', 'opacity-0');
+            successToast.classList.add('translate-y-0', 'opacity-100');
+
+            // 3秒后隐藏提示
+            setTimeout(() => {
+                successToast.classList.remove('translate-y-0', 'opacity-100');
+                successToast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 显示错误提示
+        function showErrorToast(message) {
+            // 更新提示消息
+            errorToast.querySelector('span').textContent = message;
+
+            errorToast.classList.remove('translate-y-20', 'opacity-0');
+            errorToast.classList.add('translate-y-0', 'opacity-100');
+
+            // 3秒后隐藏提示
+            setTimeout(() => {
+                errorToast.classList.remove('translate-y-0', 'opacity-100');
+                errorToast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 格式化日期时间
+        function formatDateTime(dateTimeString) {
+            if (!dateTimeString) return '';
+
+            const date = new Date(dateTimeString);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+
+            return `${year}-${month}-${day} ${hours}:${minutes}`;
+        }
+    </script>
+</body>
+
+</html>

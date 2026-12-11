@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新四军军部旧址纪念馆</title>
+    <link rel="icon" href="/images/馆徽.png" type="image/png"> <!-- 修正为绝对路径 -->
+    <link rel="stylesheet" href="/css/本馆概况/历史沿革.css"> <!-- 已为绝对路径，无需修改 -->
+</head>
+
+<body>
+<header>
+    <div class="x-front">
+        <a href="/" class="logo"><img src="/images/馆徽.png" alt="新四军军部旧址纪念馆馆徽"></a>
+        <ul>
+            <li><a href="/">泾县·云岭</a></li>
+            <li><a href="/">新四军军部旧址纪念馆</a></li>
+        </ul>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/li-shi-yan-ge">本馆概况</a></li>
+            <li><a href="/user/list-zixun">咨讯动态</a></li>
+            <li><a href="/jiao-yu-huo-dong">教育活动</a></li>
+            <li><a href="/xuan-chuan-ying-xiang">宣传影像</a></li>
+            <li><a href="/zai-xian-liu-yan">在线留言</a></li>
+            <li><a href="/dao-hang-ye">导航地图</a></li>
+            <li><a href="/admin-panel">管理员界面</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+
+    <div class="image-carousel-container first-carousel" style="border-bottom: 3px solid #AD1717; box-shadow: 0 4px 6px -2px rgba(173, 23, 23, 0.3);">
+        <div class="image-carousel">
+            <!-- 图片列表 -->
+            <img src="/images/新四军总兵站.JPG" alt="Image 1" class="carousel-image active">
+            <img src="/images/蜡像.jpg" alt="Image 2" class="carousel-image">
+            <img src="/images/丹心.jpg" alt="Image 3" class="carousel-image">
+        </div>
+        <!-- 指示器列表 -->
+        <div class="carousel-indicators">
+            <div class="carousel-indicator active" data-index="0"></div>
+            <div class="carousel-indicator" data-index="1"></div>
+            <div class="carousel-indicator" data-index="2"></div>
+        </div>
+        <!-- 控制按钮 -->
+        <button class="carousel-control prev">‹</button>
+        <button class="carousel-control next">›</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取轮播图元素
+            const carousel = document.querySelector('.first-carousel');
+            const images = carousel.querySelectorAll('.carousel-image');
+            const indicators = carousel.querySelectorAll('.carousel-indicator');
+            const prevBtn = carousel.querySelector('.prev');
+            const nextBtn = carousel.querySelector('.next');
+            let currentIndex = 0;
+            let interval;
+
+            // 更新显示
+            function updateDisplay() {
+                images.forEach((img, index) => {
+                    img.classList.toggle('active', index === currentIndex);
+                });
+
+                indicators.forEach((indicator, index) => {
+                    indicator.classList.toggle('active', index === currentIndex);
+                });
+            }
+
+            // 下一张
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateDisplay();
+            }
+
+            // 上一张
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                updateDisplay();
+            }
+
+            // 自动轮播
+            function startAutoPlay() {
+                interval = setInterval(nextSlide, 5000);
+            }
+
+            // 事件监听
+            prevBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                clearInterval(interval);
+                prevSlide();
+                startAutoPlay();
+            });
+
+            nextBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                clearInterval(interval);
+                nextSlide();
+                startAutoPlay();
+            });
+
+            // 指示器点击
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    clearInterval(interval);
+                    currentIndex = index;
+                    updateDisplay();
+                    startAutoPlay();
+                });
+            });
+
+            // 初始化
+            startAutoPlay();
+
+            // 悬停暂停
+            carousel.addEventListener('mouseenter', () => clearInterval(interval));
+            carousel.addEventListener('mouseleave', startAutoPlay);
+        });
+    </script>
+
+    <div class="box">
+        <div id="content">
+            <img src="/images/top2.png" alt="顶部装饰图片" id="top"> <!-- 修正为绝对路径 -->
+            <a href="/li-shi-yan-ge">
+                <div class="text-block">历史沿革</div>
+            </a>
+            <a href="/chang-di-wei-zhi">
+                <div class="text-block">地理位置</div>
+            </a>
+            <a href="/wen-hua-yi-yi">
+                <div class="text-block">文化意义</div>
+            </a>
+            <a href="/zhong-yao-di-wei">
+                <div class="text-block">重要地位</div>
+            </a>
+            <img src="/images/bottom2.png" alt="底部装饰图片" id="bottom"> <!-- 修正为绝对路径 -->
+        </div>
+
+        <div id="content2">
+            <div class="timeline-wrapper">
+                <div class="timeline">
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>至今</h2>
+                            <p>至今，新四军军部旧址时全国新四军纪念地中的唯一的全国重点文物保护单位，是全国保存最完整的革命旧址群之一，也是
+                                中国近现代八大重要史迹之一。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>2011年</h2>
+                            <p>2011年1月，新四军军部旧址纪念馆新馆正式对外开放。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>2007年</h2>
+                            <p>2007年，新四军军部旧址荣获"2007年中国红色旅游十大景区"</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>2006年</h2>
+                            <p>2006年，新四军军部旧址被评为国家4A级景区。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>2005年</h2>
+                            <p>2005年，新四军军部旧址被列入全国爱国主义教育示范基地</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>2001年</h2>
+                            <p>2001年，县政府投资，在云岭镇新建新四军军部旧址纪念馆新馆。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>1985年</h2>
+                            <p>1985年，新四军军部旧址纪念馆对外开放。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>1963年</h2>
+                            <p>1963年7月，陈毅元帅题写馆名，成为安徽省最早的革命纪念馆。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>1962年</h2>
+                            <p>1962年，新四军军部旧址纪念馆开始筹建。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="timeline-circle"></div>
+                        <div class="timeline-content">
+                            <h2>1961年</h2>
+                            <p>1961年，国务院公布其为全国重点文物保护单位</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+</main>
+<footer>
+    <p>© 2024 新四军军部旧址纪念馆. 安徽师范大学</p>
+</footer>
+<script src="/js/历史沿革.js"></script> <!-- 已为绝对路径，假设文件存在 -->
+</body>
+
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--   改变浏览器logo -->
+    <link rel="icon" href="/images/馆徽.png" type="image/png">
+    <title>新四军军部旧址纪念馆</title>
+    <link rel="stylesheet" href="/css/首页/style.css">
+</head>
+
+<body>
+<header>
+    <div class="x-front">
+        <a href="/" class="logo"><img src="/images/馆徽.png"></a>
+        <ul>
+            <li><a href="/">泾县·云岭</a></li>
+            <li><a href="/">新四军军部旧址纪念馆</a></li>
+        </ul>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/li-shi-yan-ge">本馆概况</a></li>
+            <li><a href="/user/list-zixun">咨讯动态</a></li>
+            <li><a href="/jiao-yu-huo-dong">教育活动</a></li>
+            <li><a href="/xuan-chuan-ying-xiang">宣传影像</a></li>
+            <li><a href="/zai-xian-liu-yan">在线留言</a></li>
+            <li><a href="/dao-hang-ye">导航地图</a></li>
+            <li><a href="/admin-panel">管理员界面</a></li>
+        </ul>
+    </nav>
+</header>
+<nav id="verticalNav">
+    <ul class="nav-list">
+        <!-- 这里是点击跳转到指定位置方法 -->
+        <li><a href="#container-1" class="nav-item">场馆简介</a></li> <!-- 场馆简介的id为container-1 -->
+        <li><a href="#container-2" class="nav-item">文物遗址</a></li> <!-- 文物遗址的id为container-2 -->
+        <li><a href="#container-3" class="nav-item">藏品展览</a></li> <!-- 藏品展览的id为container-3 -->
+        <li><a href="#container-4" class="nav-item">教育活动</a></li> <!-- 教育活动的id为container-4 -->
+        <li><a href="#container-5" class="nav-item">在线留言</a></li> <!-- 在线留言的id为container-5 -->
+    </ul>
+    <div class="collapse-btn" title="点击收起导航栏" data-collapse-text="收起">
+        <i class="collapse-icon"><</i> <!-- 使用HTML实体<表示小于号 -->
+    </div>
+</nav>
+<!--整体的内容-->
+<main>
+    <!--轮播图-->
+    <div class="image-carousel-container first-carousel" style="border-bottom: 3px solid #AD1717; box-shadow: 0 4px 6px -2px rgba(173, 23, 23, 0.3);">
+        <div class="image-carousel">
+            <!-- 图片列表 -->
+            <img src="/images/军部旧址英烈谱.jpg" alt="Image 1" class="carousel-image active">
+            <img src="/images/军部旧址纪念馆正门.jpg" alt="Image 2" class="carousel-image">
+            <img src="/images/军部旧址红色书屋.jpg" alt="Image 3" class="carousel-image">
+        </div>
+        <!-- 指示器列表 -->
+        <div class="carousel-indicators">
+            <div class="carousel-indicator active" data-index="0"></div>
+            <div class="carousel-indicator" data-index="1"></div>
+            <div class="carousel-indicator" data-index="2"></div>
+        </div>
+        <!-- 控制按钮 -->
+        <button class="carousel-control prev">‹</button>
+        <button class="carousel-control next">›</button>
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            // 第一个轮播图的初始化
+            let firstCarouselImages = document.querySelectorAll('.first-carousel .carousel-image');
+            let firstIndicators = document.querySelectorAll('.first-carousel .carousel-indicator');
+            let firstPrevButton = document.querySelector('.first-carousel .prev');
+            let firstNextButton = document.querySelector('.first-carousel .next');
+            let firstCurrentIndex = 0;
+
+            // 第二个轮播图的初始化
+            let secondCarouselImages = document.querySelectorAll('.second-carousel .carousel-image');
+            let secondIndicators = document.querySelectorAll('.second-carousel .carousel-indicator');
+            let secondPrevButton = document.querySelector('.second-carousel .prev');
+            let secondNextButton = document.querySelector('.second-carousel .next');
+            let secondCurrentIndex = 0;
+
+            // 函数：根据索引更新背景解释文本
+            function updateBackgroundExplanation(currentIndex) {
+                let explanationText = {
+                    0: {
+                        title: '种墨园历史题字长廊',
+                        text: '这条长廊墙壁上镌刻着当年社会各界对"皖南事变"的强烈谴责与严正抗议。其中最为醒目的是周恩来总理的亲笔题词"为江南死国难者志哀"，笔力遒劲，充满悲愤之情。'
+                    },
+                    1: {
+                        title: '农妇送子参军铜像（种墨园内）',
+                        text: '这座铸铜雕塑创作于1985年，生动刻画了皖南农妇送子加入新四军的历史瞬间。母亲面容坚毅，青年身背斗笠，展现了人民群众对革命事业的拥护。原件藏于新四军史料陈列馆。'
+                    },
+                    2: {
+                        title: '东南局旧址入党宣誓场景复原',
+                        text: '这组铜像再现了1940年在中共中央东南局驻地举行的新战士入党宣誓仪式。领誓人手持党章，三名新党员庄严举拳，背景是简陋的农家院落，体现了在艰苦环境中坚定的革命信仰。'
+                    }
+                };
+
+                let explanation = explanationText[currentIndex];
+                document.getElementById('backgroundExplanation').querySelector('.explanation-title').textContent = explanation.title;
+                document.getElementById('backgroundExplanation').querySelector('.explanation-text').textContent = explanation.text;
+            }
+
+            function cycleImages(carouselImages, indicators, explanationContainer, currentIndex, direction) {
+                carouselImages.forEach((image, index) => {
+                    image.classList.remove('active');
+                });
+                indicators.forEach((indicator) => {
+                    indicator.classList.remove('active');
+                });
+
+                // 处理方向参数
+                if (direction === 'next') {
+                    currentIndex = (currentIndex + 1) % carouselImages.length;
+                } else if (direction === 'prev') {
+                    currentIndex = (currentIndex - 1 + carouselImages.length) % carouselImages.length;
+                }
+                // 如果没有方向参数，保持当前index不变
+
+                carouselImages[currentIndex].classList.add('active');
+                indicators[currentIndex].classList.add('active');
+
+                // 更新背景解释文本
+                updateBackgroundExplanation(currentIndex);
+
+                return currentIndex; // 返回更新后的索引
+            }
+
+            // 第一个轮播图自动切换
+            setInterval(() => {
+                firstCurrentIndex = cycleImages(firstCarouselImages, firstIndicators, document.getElementById('backgroundExplanation'), firstCurrentIndex, 'next');
+            }, 5000);
+
+            // 第二个轮播图自动切换
+            setInterval(() => {
+                secondCurrentIndex = cycleImages(secondCarouselImages, secondIndicators, document.getElementById('backgroundExplanation'), secondCurrentIndex, 'next');
+            }, 5000);
+
+            // 处理指示器点击事件
+            firstIndicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    firstCurrentIndex = index;
+                    cycleImages(firstCarouselImages, firstIndicators, document.getElementById('backgroundExplanation'), firstCurrentIndex);
+                });
+            });
+
+            secondIndicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    secondCurrentIndex = index;
+                    cycleImages(secondCarouselImages, secondIndicators, document.getElementById('backgroundExplanation'), secondCurrentIndex);
+                });
+            });
+
+            // 处理按钮点击事件d
+            firstPrevButton.addEventListener('click', () => {
+                firstCurrentIndex = cycleImages(firstCarouselImages, firstIndicators, document.getElementById('backgroundExplanation'), firstCurrentIndex, 'prev');
+            });
+            firstNextButton.addEventListener('click', () => {
+                firstCurrentIndex = cycleImages(firstCarouselImages, firstIndicators, document.getElementById('backgroundExplanation'), firstCurrentIndex, 'next');
+            });
+
+            secondPrevButton.addEventListener('click', () => {
+                secondCurrentIndex = cycleImages(secondCarouselImages, secondIndicators, document.getElementById('backgroundExplanation'), secondCurrentIndex, 'prev');
+            });
+            secondNextButton.addEventListener('click', () => {
+                secondCurrentIndex = cycleImages(secondCarouselImages, secondIndicators, document.getElementById('backgroundExplanation'), secondCurrentIndex, 'next');
+            });
+
+            // 初始化轮播
+            firstCurrentIndex = cycleImages(firstCarouselImages, firstIndicators, document.getElementById('backgroundExplanation'), firstCurrentIndex);
+            secondCurrentIndex = cycleImages(secondCarouselImages, secondIndicators, document.getElementById('backgroundExplanation'), secondCurrentIndex);
+        });
+    </script>
+    <!--    第一层-->
+    <div class="container-1" id="container-1">
+        <div class="box left">
+            <div class="head-1">
+                <h2>场馆简介</h2>
+                <img src="/images/yun_left.png" style="opacity: 0.2;">
+            </div>
+            <div class="box-left">
+                <div class="img-1">
+                    <img src="/images/jiao-2.png">
+                </div>
+                <div class="img-2">
+                    <img src="/images/jiao-2.png">
+                </div>
+                <!--                馆场简介-->
+                <p>新四军军部旧址纪念馆是依托新四军军部驻扎泾县云岭期间(1938年-1941年)所保留的主要旧址而建立的革命纪念馆。1961年新四军军部旧址被国务院公布为首批全国重点文物保护单位，1963年陈毅元帅题写“新四军军部旧址纪念馆”馆名，1985年正式对外开放。
+                </p>
+                <p>目前，新四军军部旧址纪念馆保护和管理的旧址有新四军军部司令部、政治部、中共中央东南局、大会堂、修械所、战地服务团、教导总队、叶挺桥等12处，占地面积10000平方米。旧址都是明、清徽派古建筑，保存完好，均以原物原貌为主要特点，真实再现新四军在泾县云岭期间战斗和生活的场景。
+                </p>
+                <p>新四军军部旧址纪念馆先后荣获的国家级荣誉有全国中小学生爱国主义教育基地、全国爱国主义教育示范基地、全国百个红色旅游经典景区、国家AAAA级旅游景区、国家二级博物馆、首批国家国防教育示范基地、首批全国廉政教育基地、全国红色旅游工作先进集体、首批国家级抗战纪念设施遗址、全国关心下一代党史国史教育基地、全国干部党性教育基地、全国妇女爱国主义教育基地、首批全国大思政课实践教学基地。
+                </p>
+                <div class="img-3">
+                    <img src="/images/jiao-2.png">
+                </div>
+                <div class="img-4">
+                    <img src="/images/jiao-2.png">
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="box-right" id="box-right">
+            <div class="box-right">
+                <h2>会址和开放时间</h2>
+                <img src="/images/yun_left.png" style="opacity: 0.2;">
+                <div class="box-right-up">
+                    <div class="img-1">
+                        <img src="/images/jiao-1.png">
+                    </div>
+                    <div class="img-2">
+                        <img src="/images/jiao-1.png">
+                    </div>
+                    <ul>
+                        <li><span>开放时间:</span>8:30--16:30（16:00停止入场）秋冬季<p>8:00--17:00（16:30停止入场）春夏季</p>
+                        </li>
+                        <li><span>地理地址:</span> 安徽省宣城市泾县云岭镇罗里村新四军军部旧址纪念馆</li>
+                        <li><span>门票价格:</span> 免费，需提前预约</li>
+                        <li><span>邮编：</span>242546</li>
+                        <li><span>电话：</span>0563-5900706</li>
+                        <li><span>邮箱：</span>N4A1941@163.com</li>
+                    </ul>
+                    <div class="img-3">
+                        <img src="/images/jiao-1.png">
+                    </div>
+                    <div class="img-4">
+                        <img src="/images/jiao-1.png">
+                    </div>
+                </div>
+            </div>
+
+            <div class="box-right-bottom" id="box-right-bottom">
+                <a href="/zhen-yao-tong-zhi" style="text-decoration: none">
+                    <h2>活动公告</h2>
+                </a>
+
+                <img src="/images/yun_left.png" style="opacity: 0.2;">
+                <button class="announcement-next"
+                        style="float: right; margin-top: -35px; border: none; background-color: white; font-size: 20px">></button>
+                <button class="announcement-prev"
+                        style="float: right; margin-top: -35px; margin-right: 40px; border: none; background-color: white; font-size: 20px"><</button>
+
+                <a href="/time" style="text-decoration: none; color: black">
+                    <div class="content" id="content1"
+                         style=" display: block; margin-top: -20px; margin-left: 10px">
+                        <!--                    -->
+                        <p class="content-title" style="margin: 10px 0; font-weight: bold; font-size: 25px">满意度调查
+                        </p>
+                        <div class="content-time" style="display: flex; align-items: center">
+                            <img src="/images/时间.png" style="width: 20px; height: 20px; margin: 0 0">
+                            <!--                        -->
+                            <p style="margin: 0 5px; font-size: 10px; color: gray">2024.6.29</p>
+                        </div>
+                        <p style="font-size: 15px; text-indent: 2em">
+                            亲爱的游客朋友：你好！为了更好地了解游客需求，进一步提升景区服务品质，提高景区的管理水平，希望能占用您几分钟的时间来帮助我们完成着份问卷。本问卷采取不记名方式填写，完全不对外公开，敬请放心。
+                            感谢您对我们工作的配合与支持！</p>
+                    </div>
+                </a>
+
+                <a href="/zhen-yao-tong-zhi-xiang-qing" style="text-decoration: none; color: black">
+                    <div class="content" id="content2" style="margin-top: -20px; margin-left: 10px; display: none">
+                        <p class="content-title" style="margin: 10px 0; font-weight: bold; font-size: 25px">新四军开放公告
+                        </p>
+                        <div class="content-time" style="display: flex; align-items: center">
+                            <img src="/images/时间.png" style="width: 20px; height: 20px; margin: 0 0">
+                            <p style="margin: 0 5px; font-size: 10px; color: gray">2024.3.23</p>
+                        </div>
+                        <p style="font-size: 15px; text-indent: 2em">
+                            目前，新四军军部旧址纪念馆对外开放参观点主要有：军部司令部（种墨园）、云岭碑园、军部司令部（大夫第）、军部大会堂、中共中央东南局。暂未开放的旧址点：军部修械所、军部政治部、军部战地服务团、军部教导总队。新四军史料陈列馆因展陈提升，暂未对外开放。
+                        </p>
+                    </div>
+                </a>
+                <a href="/zhen-yao-tong-zhi-xiang-qing" style="text-decoration: none; color: black">
+                    <div class="content" id="content3" style="margin-top: -20px; margin-left: 10px; display: none">
+                        <p class="content-title" style="margin: 10px 0; font-weight: bold; font-size: 25px">公告标题33
+                        </p>
+                        <div class="content-time" style="display: flex; align-items: center">
+                            <img src="/images/时间.png" style="width: 20px; height: 20px; margin: 0 0">
+                            <p style="margin: 0 5px; font-size: 10px; color: gray">2024.4.25</p>
+                        </div>
+                        <p style="font-size: 15px; text-indent: 2em">
+                            3333333公告内容公告内容公告内容公告内容公告内容公告内容公告内容公告内容公告内容公告内容公告内容wom容公告内容公告内容wo容公告内容公告内容wo容公告内容公告内容wo容公告内容公告内容wo容dwo
+                        </p>
+                    </div>
+                </a>
+
+                <a href="/zhen-yao-tong-zhi-xiang-qing" style="text-decoration: none; color: black">
+                    <div class="content" id="content4" style="margin-top: -20px; margin-left: 10px; display: none">
+                        <p class="content-title" style="margin: 10px 0; font-weight: bold; font-size: 25px">公告标题44
+                        </p>
+                        <div class="content-time" style="display: flex; align-items: center">
+                            <img src="/images/时间.png" style="width: 20px; height: 20px; margin: 0 0">
+                            <p style="margin: 0 5px; font-size: 10px; color: gray">2024.4.25</p>
+                        </div>
+                        <p style="font-size: 15px; text-indent: 2em">
+                            3333333公告内容公告内容公告内容公告内容公告内容公告内容公告内容公告内容公告内容公告内容公告内容wom容公告内容公告内容wo容公告内容公告内容wo容公告内容公告内容wo容公告内容公告内容wo容dwo
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const prevButton = document.querySelector('.announcement-prev');
+            const nextButton = document.querySelector('.announcement-next');
+            const contents = document.querySelectorAll('.content');
+            let currentContentIndex = 0; // 当前显示的内容索引
+
+            function showContent(index) {
+                // 隐藏所有内容
+                contents.forEach((content, idx) => {
+                    content.style.display = 'none';
+                });
+                // 显示新的内容
+                contents[index].style.display = 'block';
+                currentContentIndex = index; // 更新当前索引
+
+            }
+
+            // 初始化，显示第一个内容
+            showContent(0);
+
+            prevButton.addEventListener('click', () => {
+                // 点击上一个公告，循环到列表末尾
+                const prevIndex = (currentContentIndex - 1 + contents.length) % contents.length;
+                showContent(prevIndex);
+            });
+
+            nextButton.addEventListener('click', () => {
+                // 点击下一个公告，循环到列表开头
+                const nextIndex = (currentContentIndex + 1) % contents.length;
+                showContent(nextIndex);
+            });
+        });
+    </script>
+
+    <!--    第二层-->
+    <!-- 第二个轮播图 -->
+    <div class="container-2" id="container-2">
+        <div class="image-carousel-container second-carousel">
+            <div class="image-carousel">
+                <!-- 图片列表 -->
+                <img src="/images/种墨园题字回廊.jpg" alt="Carousel Image 1" class="carousel-image active">
+                <img src="/images/种墨园铜像1.jpg" alt="Carousel Image 2" class="carousel-image">
+                <img src="/images/中共中央东南局铜像.jpg" alt="Carousel Image 3" class="carousel-image">
+            </div>
+            <!-- 指示器列表 -->
+            <div class="carousel-indicators">
+                <div class="carousel-indicator active" data-index="0"></div>
+                <div class="carousel-indicator" data-index="1"></div>
+                <div class="carousel-indicator" data-index="2"></div>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // 获取第一个轮播图元素
+                    const firstCarousel = document.querySelector('.first-carousel');
+                    const firstImages = firstCarousel.querySelectorAll('.carousel-image');
+                    const firstIndicators = firstCarousel.querySelectorAll('.carousel-indicator');
+                    const firstPrevBtn = firstCarousel.querySelector('.prev');
+                    const firstNextBtn = firstCarousel.querySelector('.next');
+                    let firstCurrentIndex = 0;
+
+                    // 获取第二个轮播图元素
+                    const secondCarousel = document.querySelector('.second-carousel');
+                    const secondImages = secondCarousel.querySelectorAll('.carousel-image');
+                    const secondIndicators = secondCarousel.querySelectorAll('.carousel-indicator');
+                    const secondPrevBtn = secondCarousel.querySelector('.prev');
+                    const secondNextBtn = secondCarousel.querySelector('.next');
+                    let secondCurrentIndex = 0;
+
+                    // 更新轮播图显示
+                    function updateCarousel(images, indicators, index) {
+                        // 隐藏所有图片
+                        images.forEach(img => img.classList.remove('active'));
+                        // 取消所有指示器激活状态
+                        indicators.forEach(indicator => indicator.classList.remove('active'));
+
+                        // 显示当前图片
+                        images[index].classList.add('active');
+                        // 激活当前指示器
+                        indicators[index].classList.add('active');
+                    }
+
+                    // 切换到下一张
+                    function nextSlide(images, indicators, currentIndex) {
+                        let newIndex = (currentIndex + 1) % images.length;
+                        updateCarousel(images, indicators, newIndex);
+                        return newIndex;
+                    }
+
+                    // 切换到上一张
+                    function prevSlide(images, indicators, currentIndex) {
+                        let newIndex = (currentIndex - 1 + images.length) % images.length;
+                        updateCarousel(images, indicators, newIndex);
+                        return newIndex;
+                    }
+
+                    // 为第一个轮播图添加事件监听
+                    firstImages.forEach(img => {
+                        img.addEventListener('click', () => {
+                            firstCurrentIndex = nextSlide(firstImages, firstIndicators, firstCurrentIndex);
+                        });
+                    });
+
+                    firstPrevBtn.addEventListener('click', () => {
+                        firstCurrentIndex = prevSlide(firstImages, firstIndicators, firstCurrentIndex);
+                    });
+
+                    firstNextBtn.addEventListener('click', () => {
+                        firstCurrentIndex = nextSlide(firstImages, firstIndicators, firstCurrentIndex);
+                    });
+
+                    // 为第二个轮播图添加事件监听
+                    secondImages.forEach(img => {
+                        img.addEventListener('click', () => {
+                            secondCurrentIndex = nextSlide(secondImages, secondIndicators, secondCurrentIndex);
+                        });
+                    });
+
+                    secondPrevBtn.addEventListener('click', () => {
+                        secondCurrentIndex = prevSlide(secondImages, secondIndicators, secondCurrentIndex);
+                    });
+
+                    secondNextBtn.addEventListener('click', () => {
+                        secondCurrentIndex = nextSlide(secondImages, secondIndicators, secondCurrentIndex);
+                    });
+
+                    // 自动轮播功能
+                    function startAutoPlay(images, indicators, currentIndex) {
+                        return setInterval(() => {
+                            currentIndex = nextSlide(images, indicators, currentIndex);
+                            return currentIndex;
+                        }, 5000);
+                    }
+
+                    // 启动自动轮播
+                    let firstInterval = startAutoPlay(firstImages, firstIndicators, firstCurrentIndex);
+                    let secondInterval = startAutoPlay(secondImages, secondIndicators, secondCurrentIndex);
+
+                    // 鼠标悬停时暂停自动轮播
+                    [firstCarousel, secondCarousel].forEach(carousel => {
+                        carousel.addEventListener('mouseenter', () => {
+                            clearInterval(firstInterval);
+                            clearInterval(secondInterval);
+                        });
+
+                        carousel.addEventListener('mouseleave', () => {
+                            firstInterval = startAutoPlay(firstImages, firstIndicators, firstCurrentIndex);
+                            secondInterval = startAutoPlay(secondImages, secondIndicators, secondCurrentIndex);
+                        });
+                    });
+
+                    // 初始化显示
+                    updateCarousel(firstImages, firstIndicators, firstCurrentIndex);
+                    updateCarousel(secondImages, secondIndicators, secondCurrentIndex);
+                });
+            </script>
+
+        </div>
+        <div class="container-2-title">
+            <h2>文物遗址</h2>
+            <img src="/images/yun_left.png" style="opacity: 0.25">
+        </div>
+    </div>
+    <div class="background-2">
+        <div id="backgroundExplanation">
+            <div class="explanation-title"></div>
+            <div class="explanation-text"></div>
+        </div>
+    </div>
+
+    <div class="more-2">
+        <a href="/wen-hua-yi-zhi">
+            <img src="/images/kuang-1.png">
+            <p>查看更多</p>
+        </a>
+    </div>
+
+    <!--    第三层藏品-->
+    <div class="container-3" id="container-3">
+        <div class="container-3-title">
+            <h2>藏品展览</h2>
+            <img src="/images/yun_left.png" style="opacity: 0.25">
+        </div>
+        <div class="up-3">
+            <p>
+                新四军军部旧址纪念馆内有各种珍贵图片、文物、资料达4000余件，有新四军高级指挥员周子昆使用过的怀表、叶挺使用过的望远镜等文物。
+            </p>
+        </div>
+        <!--        -->
+        <div class="container-3-bottom">
+            <!--            <button id="slider-prev" class="slider">Previous</button>-->
+            <div class="slider">
+                <div class="slider__item" onclick="window.location.href='/xiang-qing-ye-shou-qiang'">>
+                    <img src="/images/jiao-6.png" class="jiao-1">
+                    <img src="/images/jiao-6.png" class="jiao-2">
+                    <div class="slide-3"
+                         style="background-image: url('/images/子弹枪械.jpg');transform: rotate(270deg);"></div>
+                    <div class="slider__tooltip">子弹和枪械</div>
+                    <img src="/images/jiao-6.png" class="jiao-3">
+                    <img src="/images/jiao-6.png" class="jiao-4">
+                </div>
+                <div class="slider__item" onclick="window.location.href='/jiao-huo'">>
+                    <img src="/images/jiao-6.png" class="jiao-1">
+                    <img src="/images/jiao-6.png" class="jiao-2">
+                    <div class="slider-container-3">
+                        <div class="slide-3" style="background-image: url('/images/战利品.jpg');"></div>
+                        <div class="slider__tooltip">缴获的日本战利品</div>
+                    </div>
+                    <img src="/images/jiao-6.png" class="jiao-3">
+                    <img src="/images/jiao-6.png" class="jiao-4">
+                </div>
+                <div class="slider__item" onclick="window.location.href='/xiang-qing-ye-jun-hao'">>
+                    <img src="/images/jiao-6.png" class="jiao-1">
+                    <img src="/images/jiao-6.png" class="jiao-2">
+                    <div class="slider-container-3">
+                        <div class="slide-3" style="background-image: url('/images/号角.jpg');"></div>
+                        <div class="slider__tooltip">军号角</div>
+                    </div>
+                    <img src="/images/jiao-6.png" class="jiao-3">
+                    <img src="/images/jiao-6.png" class="jiao-4">
+                </div>
+                <div class="slider__item" onclick="window.location.href='/xiang-qing-ye-zheng-zhang'">
+                    <img src="/images/jiao-6.png" class="jiao-1">
+                    <img src="/images/jiao-6.png" class="jiao-2">
+                    <div class="slider-container-3">
+                        <div class="slide-3" style="background-image: url('/images/勋章.jpg');"></div>
+                        <div class="slider__tooltip">新四军教导总队证章</div>
+                    </div>
+                    <img src="/images/jiao-6.png" class="jiao-3">
+                    <img src="/images/jiao-6.png" class="jiao-4">
+                </div>
+                <div class="slider__item" onclick="window.location.href='/xiang-qing-mi-ma-ben'">
+                    <img src="/images/jiao-6.png" class="jiao-1">
+                    <img src="/images/jiao-6.png" class="jiao-2">
+                    <div class="slider-container-3">
+                        <div class="slide-3" style="background-image: url('/images/藏品展览—密码本.png');"></div>
+                        <div class="slider__tooltip">密码本</div>
+                    </div>
+                    <img src="/images/jiao-6.png" class="jiao-3">
+                    <img src="/images/jiao-6.png" class="jiao-4">
+                </div>
+            </div>
+        </div>
+        <!---->
+
+        <div class="slider__controls">
+            <button id="slider-prev">
+            </button>
+            <button id="slider-next">></button>
+        </div>
+
+        <div class="more-3">
+            <a href="/wen-wu-zhan-lan">
+                <img src="/images/kuang-1.png">
+                <p>查看更多</p>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slider = document.querySelector('.slider');
+            const items = Array.from(slider.children);
+            let currentSlideIndex = 0;
+
+            function slideTo(index) {
+                if (index === currentSlideIndex || index >= items.length || index < 0) return;
+                currentSlideIndex = index;
+                slider.scrollTo({ left: items[index].offsetLeft });
+            }
+
+            function nextSlide() {
+                slideTo(currentSlideIndex + 1);
+            }
+
+            function prevSlide() {
+                slideTo(currentSlideIndex - 1);
+            }
+
+            document.getElementById('slider-next').addEventListener('click', nextSlide);
+            document.getElementById('slider-prev').addEventListener('click', prevSlide);
+
+            // 按需添加键盘事件监听器
+        });
+    </script>
+
+    <!--    第四层-教育活动-->
+    <div class="container-4" id="container-4">
+        <!--        <div class="slider-button prev">←</div>-->
+        <div class="container-4-top">
+            <div class="container-4-title" style="color: white">教育活动</div>
+            <div class="container-4-text">即将开展:2024年7月10号进行安徽师范大学团队开展活动</div>
+        </div>
+        <!-- ... -->
+        <div class="slider-container">
+            <!--            <div class="trigger-zone trigger-left"></div> <!– 新增左侧触发区 –>-->
+            <div class="slides-wrapper"> <!-- 新增滑动内容的包裹层 -->
+                <!-- 滑动内容 -->
+                <div class="slide-a">
+                    <div class="slide">
+                        <img src="/images/项英.jpg">
+                        <div class="slide-title">项英同志</div>
+                        <div class="slide-text">
+                            <p>项英同志曾参与领导工人运动，为中国工人阶级的觉醒和组织做出了巨大贡献。他的一生，是对党忠诚、勇于斗争、无私奉献的生动写照。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-a">
+                    <div class="slide">
+                        <img src="/images/叶挺.jpg">
+                        <div class="slide-title">叶挺同志生平展</div>
+                        <div class="slide-text">
+                            <p>叶挺同志是中国革命历史上的杰出军事将领和无产阶级革命家。在抗日战争和解放战争时期，他担任新四军的重要领导职务，展现了坚定的革命意志和卓越的军事才能。叶挺同志的事迹和精神，是我们永远的学习榜样。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-a">
+                    <div class="slide">
+                        <img src="/images/军部大会堂.jpg">
+                        <div class="slide-title">新四军军部大会堂旧址</div>
+                        <div class="slide-text">
+                            <p>位于安徽省泾县云岭镇的新四军军部大会堂，是当年军部召开重要会议、举办文化活动的核心场所。如今作为爱国主义教育基地，继续发挥着教育后人的重要作用。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-a">
+                    <div class="slide">
+                        <img src="/images/新四军总兵站.JPG">
+                        <div class="slide-title">新四军总兵站旧址</div>
+                        <div class="slide-text">
+                            <p>新四军总兵站成立于1938年，是重要的后勤保障枢纽，负责物资转运、人员接待和情报联络。旧址位于安徽泾县，现设有专题陈列，展示了当年兵站的运作情况与历史贡献。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-a">
+                    <div class="slide">
+                        <img src="/images/中国中央东南局.jpg">
+                        <div class="slide-title">中共中央东南局旧址</div>
+                        <div class="slide-text">
+                            <p>中共中央东南局是新四军时期党在东南地区的最高领导机构，旧址位于安徽云岭丁家山村。1938年至1941年间，项英、曾山等同志在此领导华中地区的抗日斗争，统筹党政军工作，为巩固和发展华中抗日根据地作出了重要贡献。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-a">
+                    <div class="slide">
+                        <img src="/images/皖南事变.jpg">
+                        <div class="slide-title">皖南事变历史陈列</div>
+                        <div class="slide-text">
+                            <p>1941年1月发生的皖南事变是抗日战争时期的一次重大历史事件。在国共合作抗日期间，国民党顽固派制造了这次反共摩擦，企图削弱我党领导的抗日武装力量。面对突然袭击，新四军将士进行了英勇顽强的抵抗，展现了不畏牺牲、坚决斗争的崇高革命精神。</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 更多的滑动元素 -->
+            </div>
+        </div>
+
+        <div class="more-4">
+            <a href="/jiao-yu-huo-dong">
+                <img src="/images/kuang-2.png">
+                <p>查看更多</p>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sliderContainer = document.querySelector('.slider-container');
+            const slidesWrapper = document.querySelector('.slides-wrapper');
+            const slideWidth = sliderContainer.offsetWidth;
+            let scrollDirection = null;
+            let scrollRequestId;
+
+            function scroll() {
+                const scrollAmount = slideWidth / 500; // 每次滚动的像素值，根据slideWidth计算
+                if (scrollDirection === 'left') {
+                    sliderContainer.scrollLeft -= scrollAmount;
+                } else if (scrollDirection === 'right') {
+                    sliderContainer.scrollLeft += scrollAmount;
+                }
+                scrollRequestId = requestAnimationFrame(scroll); // 请求下一个动画帧
+            }
+
+            sliderContainer.addEventListener('mousemove', function (event) {
+                const containerWidth = sliderContainer.offsetWidth;
+                const mouseX = event.clientX - sliderContainer.getBoundingClientRect().left;
+
+                if (mouseX < containerWidth / 6) {
+                    scrollDirection = 'left'; // 鼠标在左侧，开始向左滚动
+                    if (!scrollRequestId) scroll(); // 开始滚动
+                } else if (mouseX > (containerWidth * 2) / 6) {
+                    scrollDirection = 'right'; // 鼠标在右侧，开始向右滚动
+                    if (!scrollRequestId) scroll(); // 开始滚动
+                } else {
+                    scrollDirection = null; // 停止滚动
+                    cancelAnimationFrame(scrollRequestId); // 取消滚动请求
+                    scrollRequestId = null;
+                }
+            });
+
+            sliderContainer.addEventListener('mouseleave', function () {
+                scrollDirection = null; // 停止滚动
+                cancelAnimationFrame(scrollRequestId); // 取消滚动请求
+                scrollRequestId = null;
+            });
+        });
+    </script>
+
+    <!--第五层-->
+    <div class="container-5" id="container-5">
+        <div class="column">
+            <div class="up">
+                <div class="up-left">
+                    <h1>在线留言</h1>
+                    <img src="/images/标题框.png">
+                </div>
+                <a href="/zai-xian-liu-yan" style="text-decoration: none">
+                    <div class="up-right">
+                        <p>我要发言</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <div class="scrollable-panel-5">
+                <ul class="comment-list">
+                    <li class="comment-item">
+                        <span class="comment-date">2024.6.15</span>
+                        <p>旧址的建筑保存得如此完好，斑驳的墙面上仿佛还能看到当年的标语。站在这里，能感受到历史的厚重感，那些为国防事业奋斗的前辈们的身影仿佛就在眼前。</p>
+                    </li>
+                    <li class="comment-item">
+                        <span class="comment-date">2024.5.22</span>
+                        <p>参观时正好是黄昏，夕阳给这些老建筑镀上了一层金色。讲解员说这里曾是重要的科研基地，很难想象在那样艰苦的条件下，先辈们是如何攻克一个个技术难关的。</p>
+                    </li>
+                    <li class="comment-item">
+                        <span class="comment-date">2024.4.8</span>
+                        <p>带着孩子一起来参观，给他讲这里的历史。看到那些复原的工作场景，简单的桌椅、手写的图纸，让人真切感受到那个年代科研人员的奉献精神，是一次很好的爱国主义教育。</p>
+                    </li>
+                    <li class="comment-item">
+                        <span class="comment-date">2024.4.3</span>
+                        <p>作为军事爱好者，来到这里心情特别激动。虽然现在看起来很安静，但能想象出当年这里的紧张氛围。每一个车间、每一条小路，可能都见证了不为人知的辉煌。</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="column" id="about-us">
+            <div class="bottom">
+                <h1>关于我们</h1>
+                <img src="/images/标题框.png">
+            </div>
+            <div class="container" style="margin-top: 40px;">
+                <li>咨询电话：0563-5900706</li>
+                <li>邮编：242546</li>
+                <li>咨询电话：0563-5900706</li>
+                <li>邮箱：N4A1941@163.com</li>
+                <li>地理位置：安徽省宣城市泾县云岭镇罗里村新四军军部旧址纪念馆</li>
+                <li>监督电话：0563-2666008</li>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var collapseBtn = document.querySelector('.collapse-btn');
+        var verticalNav = document.getElementById('verticalNav');
+        var navList = document.querySelector('.nav-list');
+        var initialWidth = 60;
+        var isNavCollapsed = false;
+
+        collapseBtn.addEventListener('click', function () {
+            isNavCollapsed = !isNavCollapsed; // 切换状态
+
+            // 更新按钮图标
+            var icon = this.querySelector('.collapse-icon');
+            icon.textContent = isNavCollapsed ? '>' : '<';
+
+            // 更新data属性和title属性
+            var newCollapseText = isNavCollapsed ? '展开' : '收起';
+            this.setAttribute('data-collapse-text', newCollapseText);
+            this.setAttribute('title', '点击' + newCollapseText + '导航栏');
+
+            // 切换导航栏的宽度和导航项的可见性
+            verticalNav.style.width = isNavCollapsed ? '30px' : initialWidth + 'px';
+            verticalNav.style.transition = 'width 0.3s ease';
+            if (isNavCollapsed) {
+                navList.style.opacity = '0';
+                navList.style.pointerEvents = 'none';
+            } else {
+                navList.style.opacity = '1';
+                navList.style.pointerEvents = 'auto';
+            }
+        });
+
+        // 为每个导航项添加点击事件
+        document.querySelectorAll('.nav-item').forEach(function (item) {
+            item.addEventListener('click', function (event) {
+                event.preventDefault(); // 阻止链接的默认行为
+                const targetId = this.getAttribute('href'); // 获取 href 属性的值
+                const targetElement = document.querySelector(targetId); // 找到对应的锚点元素
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' }); // 平滑滚动到锚点元素
+                }
+            });
+        });
+    });
+</script>
+
+<footer>
+    <p>© 2024 新四军军部旧址纪念馆. 安徽师范大学</p>
+</footer>
+
+</body>
+
+</html>

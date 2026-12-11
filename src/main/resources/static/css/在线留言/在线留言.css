@@ -1,0 +1,194 @@
+* {
+    /* margin: 0;
+    padding: 0; */
+    box-sizing: border-box;
+}
+
+body {
+    /* background-image: url('../../images/总背景图.png'); */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+.box {
+    position: relative;
+    margin: 100px auto;
+
+    max-width: 1000px;
+    height: 550px;
+
+    /* opacity: 0; 设置透明度为0，即完全透明 */
+    background-color: rgba(255, 255, 255, 0);
+    /* 假设背景色为白色，设置alpha值为0实现透明 */
+}
+
+#content_left {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 400px;
+    height: 400px;
+    background-color: #A52A2A;
+    color: white;
+}
+
+#content_left .theme {
+    margin: 20px;
+}
+
+#content_left .manner {
+    margin: 20px;
+    position: relative;
+    padding-left: 30px;
+}
+
+.manner p {
+    margin: 0 0 20px;
+}
+
+#content_right {
+    float: right;
+    width: 800px;
+    height: 500px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+}
+
+#message-board {
+    /* margin: 50px 50px; */
+
+    max-width: 500px;
+    /* background-color: skyblue; */
+    /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); */
+}
+
+#content_right .theme {
+    margin-top: 80px;
+    margin-left: 110px;
+
+    height: 40px;
+    line-height: 40px;
+
+}
+
+#内容::before {
+    content: '';
+    display: table;
+}
+
+.form-control {
+    display: flex;
+    margin: 15px;
+    align-items: center;
+}
+
+.form-control label {
+    margin: 50px 10px 0px 100px;
+    white-space: nowrap;
+}
+
+.form-control input[type="tel"],
+.form-control input[type="email"] {
+    border: 0;
+    padding: 20px;
+    border-bottom: 2px solid #ddd;
+
+    flex-grow: 1;
+    outline: none;
+    /* 点击时不显示轮廓 */
+    background: transparent;
+    /* 背景设置为透明 */
+}
+
+.form-control textarea {
+    border: 0;
+    padding: 10px;
+
+    max-height: 50px;
+    border-bottom: 2px solid #ddd;
+
+    flex-grow: 1;
+    outline: none;
+    background: transparent;
+    resize: none;
+
+}
+
+#留言表单 input[type="submit"] {
+
+    margin: 20px 0px 10px 250px;
+    padding: 10px;
+    border: none;
+
+    width: 100px;
+    height: 40px;
+    background-color: #5cb85c;
+
+    color: white;
+    line-height: 18px;
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#留言表单 input[type="submit"]:hover {
+    background-color: #4cae4c;
+}
+
+.form-control input[type="text"]:focus,
+.form-control input[type="tel"]:focus,
+.form-control input[type="email"]:focus,
+.form-control textarea:focus {
+    box-shadow: 0 1px 0 #ddd;
+}
+
+#captcha {
+    border: 0;
+    padding: 10px;
+    border-bottom: 2px solid #ddd;
+    flex-grow: 0;
+    /* 不允许flex项增长 */
+    outline: none;
+    background: transparent;
+    margin-right: 10px;
+    /* 与验证码图片保持一定间距 */
+}
+
+/* 验证码图片样式 */
+#captcha-image {
+    margin-left: 10px;
+    vertical-align: middle;
+    height: auto;
+    /* 根据需要调整高度 */
+    width: 100px;
+    /* 根据需要调整宽度 */
+}
+
+#内容 {
+    margin-left: 200px;
+    position: relative;
+
+    width: 600px;
+    height: 500px;
+    /* background-color: skyblue; */
+    margin: 0 0 0 200px;
+}
+
+#内容 #左上 {
+    width: 15%;
+    height: auto;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#内容 #右下 {
+    width: 15%;
+    height: auto;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}

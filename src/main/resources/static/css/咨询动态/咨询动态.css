@@ -1,0 +1,640 @@
+body,
+html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #af0e0e;
+    padding: 2px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+/*导航栏，左边logo*/
+.x-front {
+    margin-top: 2px;
+    display: flex;
+    list-style: none;
+    margin-left: 30px;
+}
+
+.x-front img {
+    width: 70px;
+}
+
+.x-front ul li {
+    margin: 0 -30px;
+    list-style: none;
+    text-align: center;
+}
+
+.x-front ul li a {
+    text-decoration: none;
+    font-size: 1.20em;
+    color: white;
+    font-family: 华文新魏, Arial, sans-serif;
+}
+
+/*导航栏，右边文字*/
+nav {
+    margin-right: 30px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-family: 华文中宋, Arial, sans-serif;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 18px;
+}
+
+nav a:hover {
+    color: #fcd854;
+    display: block;
+}
+
+/*底部*/
+footer {
+    background: #AD1717;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    bottom: 0;
+    width: 100%;
+}
+
+/* 优化段落和链接样式 */
+p {
+    line-height: 1.6;
+    margin-bottom: 1em;
+}
+a {
+    text-decoration: none;
+    color: #007bff;
+}
+a:hover {
+    text-decoration: none;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200%;
+    height: 200%;
+    background-size: 80% 80%;
+    z-index: -1;
+    opacity: 0.3;
+}
+/* 添加一些响应式设计 */
+@media (max-width: 768px) {
+    body::before {
+        background-size: 100% 100%;
+    }
+}
+h1, h2, h3 {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+html {
+    scroll-behavior: smooth;
+}
+button {
+    transition: transform 0.3s ease;
+}
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+/*底部*/
+footer {
+    background: #AD1717;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 50px;
+}
+/* 主要内容区域 */
+main {
+    margin-left: 70px;
+    padding-right: 70px;
+}
+.responsive-image-container {
+    width: 100%;
+    max-width: 2000px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.responsive-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+/* 使用Web字体 */
+@import url('https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap');
+/* 设置标题的基本样式 */
+.section-title {
+    font-family: 'Roboto', sans-serif;
+    position: relative;
+    font-size: 1.60em;
+    color: #AD1717;
+    margin-left: 25px;
+    font-style: italic;
+    display: inline-block;
+    padding: 10px 20px;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    z-index: 1;
+    border-radius: 10px;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    letter-spacing: 1px;
+    line-height: 1.3;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3), -1px -1px 0 rgba(255, 255, 255, 0.5);
+    border: 2px solid transparent;
+}
+/* 添加边框样式 */
+.section-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+    border-radius: 10px;
+    z-index: -1;
+    transform: translate3d(-50%, 0, 0);
+    animation: shine 3s linear infinite;
+}
+/* 添加动画效果 */
+@keyframes shine {
+    0% { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(150%, 0, 0); }
+}
+/* 鼠标悬停时，标题稍微放大并改变背景色 */
+.section-title:hover {
+    transform: scale(1.05);
+    background-color: #8C0F0F;
+    color: #ffffff;
+    background: linear-gradient(135deg, #8c0f0f, #ad1717);
+    text-shadow: 4px 4px 6px rgba(0, 0, 0, 0.5);
+    animation: none;
+}
+/* 响应式设计调整 */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.2em;
+    }
+}
+
+/* 统一三个模块的容器样式：政要通知、最新活动、红色文萃 */
+#notices, #latest-activities, #articles {
+    border: 3px solid #AD1717;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.3s ease-in-out;
+    min-height: 600px;
+    position: relative;
+}
+
+/* 统一三个模块的悬停效果 */
+#notices:hover, #latest-activities:hover, #articles:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+}
+
+/* 统一三个模块的装饰图片 */
+#notices::after, #latest-activities::after, #articles::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    top: 0px;
+    right: -10px;
+    background-image: url('../../images/jiao-2.png');
+}
+
+#notices::before, #latest-activities::before, #articles::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    left: -10px;
+    bottom: -10px;
+    background-image: url('../../images/jiao-2.1.png');
+}
+
+/* 统一三个模块的内容项样式 */
+.content-item {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s;
+    display: flex;
+    align-items: flex-start;
+    background-color: white; /* 确保背景色一致 */
+}
+
+/* 最后一个条目去除底部间距 */
+.content-item:last-child {
+    margin-bottom: 0;
+}
+
+/* 统一悬停效果 */
+.content-item:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+    transform: translateY(-3px);
+}
+
+/* 内容项中的图片样式 */
+.content-item .content-image {
+    width: 30%;
+    padding: 10px;
+}
+
+.content-item .content-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* 内容项中的文字区域样式 */
+.content-item .content-details {
+    width: 70%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.content-item .content-details h3 {
+    margin-top: 0;
+    color: #AD1717;
+    margin-bottom: 10px;
+}
+
+.content-item .content-details p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* 统一“查看更多”按钮容器位置 */
+.more-link-container {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+/* 统一按钮样式 */
+.more-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #AD1717;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, transform 0.3s;
+    font-weight: bold;
+}
+
+/* 统一按钮悬停效果 */
+.more-link:hover {
+    background-color: #8C0F0F;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* 活动容器样式 */
+.activity-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: auto;
+}
+
+/* 图片轮播容器样式 */
+.image-carousel-container {
+    width: 60%;
+    padding: 10px;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-carousel {
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+}
+
+.carousel-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    display: block;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+.carousel-image.active {
+    opacity: 1;
+    transform: scale(1.02);
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+/* 添加动画效果 */
+@keyframes fade {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* 指示器样式 */
+.carousel-indicators {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    list-style: none;
+    padding: 0;
+}
+
+.carousel-indicator {
+    width: 10px;
+    height: 10px;
+    background-color: #fff;
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: background-color 0.3s, transform 0.3s;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.carousel-indicator.active {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 1);
+    transform: scale(0.9);
+}
+
+.carousel-indicator:hover,
+.carousel-indicator:focus {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+/* 控制按钮样式 */
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #fff;
+    color: #000;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    transition: background-color 0.3s, transform 0.3s;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+}
+
+.carousel-control:hover,
+.carousel-control:focus {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* 新闻容器样式 */
+.news-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    height: auto;
+    padding: 20px 0;
+    border: 3px solid #AD1717;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.3s ease-in-out;
+    margin: 10px 20px;
+}
+
+/* 为新闻容器添加悬停效果 */
+.news-container:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+}
+
+/* 双栏区域容器样式 */
+.double-side-section-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px 0;
+    margin-top: 60px;
+}
+
+.double-side-section {
+    width: calc(50% - 40px);
+    margin: 0 20px;
+    box-sizing: border-box;
+}
+
+/* 响应式设计调整 */
+@media (max-width: 768px) {
+    .double-side-section-container {
+        flex-direction: column;
+    }
+
+    .double-side-section {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .activity-container {
+        flex-direction: column;
+    }
+
+    .image-carousel-container, .activity-content {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+/* 垂直导航栏样式 */
+#verticalNav {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    width: 60px;
+    background: transparent;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    overflow-x: hidden;
+    overflow-y: hidden;
+    padding: 20px 0;
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.nav-item {
+    padding: 10px 10px;
+    text-decoration: none;
+    color: #333333;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    margin-bottom: 10px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 60px;
+    text-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
+}
+
+.nav-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+.nav-item:hover,
+.nav-item:focus {
+    border-left-color: #AD1717;
+    background-color: #f8f8f8;
+    color: #AD1717;
+}
+
+.nav-item:hover::before,
+.nav-item:focus::before {
+    background-color: #AD1717;
+    text-shadow: 0px 0px 10px rgba(173, 23, 23, 0.7);
+}
+
+/* 收起按钮样式 */
+.collapse-btn {
+    position: fixed;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background-color: #f8f8f8;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.collapse-btn:hover {
+    transform: scale(1.2);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.collapse-icon {
+    font-size: 14px;
+    color: #333;
+}
+
+.collapse-btn:hover::after {
+    content: attr(data-collapse-text);
+    position: absolute;
+    white-space: nowrap;
+    top: -35px;
+    left: 0;
+    transform: translateX(-50%);
+    color: #f8f8f8;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.collapse-btn:not(:hover)::after {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 针对特定区域的链接设置颜色 */
+.activity-details p a{
+    color: #000000;
+}
+
+.news-details p a,
+.notice-item p a,
+.article-item p a {
+    color: #dddddd;
+}
+
+/* 优化容器内边距和外边距 */
+.container {
+    padding: 20px;
+    margin: 20px auto;
+}
+
+/* 优化新闻容器和双栏区域容器 */
+.news-container, .double-side-section-container {
+    margin-bottom: 20px;
+}
+
+/* 优化图片样式 */
+.responsive-image-container img {
+    width: 100%;
+    height: auto;
+}
+
+footer {
+    margin: 0;
+}

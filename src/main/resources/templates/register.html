@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新四军军部旧址纪念馆 - 注册</title>
+    <link rel="stylesheet" href="/css/登陆/login.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function (event) {
+                event.preventDefault(); // 阻止表单默认提交行为
+                const username = document.getElementById('username').value;
+                const phone = document.getElementById('phone').value;
+
+                // 构造符合后端要求的 JSON 数据
+                const requestData = {
+                    "id": 0,
+                    "username": username,
+                    "phone": phone,
+                    "commentCount": 0
+                };
+
+                // 发起 POST 请求到注册接口
+                fetch('/user/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestData)
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.code === 1) {
+                            // 注册成功，重定向到登录页
+                            alert('注册成功');
+                            window.location.href = '/login';
+                        } else {
+                            // 注册失败，弹窗提示
+                            alert(data.msg);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('注册请求失败:', error);
+                        alert('注册请求异常，请稍后重试');
+                    });
+            });
+        });
+    </script>
+</head>
+<body>
+<header>
+    <!-- 复用登录页的头部导航 -->
+    <div class="x-front">
+        <a href="/" class="logo"><img src="../images/馆徽.png"></a>
+        <ul>
+            <li><a href="/">泾县·云岭</a></li>
+            <li><a href="/">新四军军部旧址纪念馆</a></li>
+        </ul>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/li-shi-yan-ge">本馆概况</a></li>
+            <li><a href="/zi-xun-dong-tai">咨讯动态</a></li>
+            <li><a href="/jiao-yu-huo-dong">教育活动</a></li>
+            <li><a href="/xuan-chuan-ying-xiang">宣传影像</a></li>
+            <li><a href="/zai-xian-liu-yan">在线留言</a></li>
+            <li><a href="/dao-hang-ye">导航地图</a></li>
+            <li><a href="#">管理员界面</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <div class="login-container"> <!-- 复用登录页的容器样式，保证布局一致 -->
+        <h1>注册</h1>
+        <form>
+            <label for="username">用户名</label>
+            <input type="text" id="username" name="username" placeholder="请输入用户名" required><br>
+            <label for="phone">手机号</label>
+            <input type="text" id="phone" name="phone" placeholder="请输入手机号" required><br>
+            <input type="submit" value="注册" class="login-button"> <!-- 复用登录按钮样式 -->
+        </form>
+    </div>
+</main>
+<footer>
+    <p>© 2025新四军军部旧址纪念馆. 安徽师范大学</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/馆徽.png" type="image/png">
+    <title>管理员登录 - 新四军军部旧址纪念馆</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF3B30',
+                        secondary: '#FF9500',
+                        accent: '#FFF6E6',
+                        dark: '#1D1D1F',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .bg-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff3b30' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+                100% { transform: translateY(0px); }
+            }
+            .input-focus {
+                @apply focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-300;
+            }
+            .btn-primary {
+                @apply bg-primary text-white font-medium rounded-lg shadow-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 transform transition-all duration-300 hover:-translate-y-1 active:translate-y-0;
+            }
+            .card-shadow {
+                box-shadow: 0 10px 50px -12px rgba(255, 59, 48, 0.15);
+            }
+            .loading-overlay {
+                @apply fixed inset-0 bg-black/5 backdrop-blur-sm flex items-center justify-center z-50 hidden;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-accent to-white min-h-screen bg-pattern flex items-center justify-center p-4">
+    <!-- 加载遮罩 -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="bg-white p-6 rounded-xl shadow-xl flex flex-col items-center">
+            <div class="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin mb-4"></div>
+            <p class="text-gray-700">正在验证登录信息...</p>
+        </div>
+    </div>
+
+    <div class="w-full max-w-5xl flex flex-col md:flex-row items-center gap-8 md:gap-12">
+        <!-- 左侧品牌信息 -->
+        <div class="w-full md:w-1/2 text-center md:text-left">
+            <div class="inline-block p-3 rounded-full bg-primary/10 mb-6">
+                <img src="/images/馆徽.png" alt="新四军军部旧址纪念馆馆徽" class="w-20 h-20 rounded-full animate-float">
+            </div>
+            <h1 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-dark mb-4">管理员登录</h1>
+            <p class="text-gray-600 mb-6 max-w-md">欢迎回来！请输入您的管理员账号和密码，登录系统管理后台。</p>
+
+            <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-gray-100 max-w-md">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                        <i class="fa fa-shield text-primary"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-dark">安全登录</h3>
+                        <p class="text-sm text-gray-500">保护您的账户安全</p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center mr-3">
+                        <i class="fa fa-lock text-secondary"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-dark">数据加密</h3>
+                        <p class="text-sm text-gray-500">所有信息均加密传输</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧登录表单 -->
+        <div class="w-full md:w-1/2">
+            <div class="bg-white rounded-2xl p-8 card-shadow transform transition-all duration-500 hover:shadow-xl">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-dark mb-2">账户登录</h2>
+                    <p class="text-gray-500">请输入您的管理员信息</p>
+                </div>
+
+                <form id="login-form" class="space-y-6">
+                    <!-- 用户名/账号 -->
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700 mb-1">管理员账号 <span
+                                class="text-primary">*</span></label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-user text-gray-400"></i>
+                            </div>
+                            <input type="text" id="username"
+                                class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg input-focus"
+                                placeholder="请输入管理员账号" required="">
+                            <span id="username-error" class="text-red-500 text-xs mt-1 hidden block">请输入管理员账号</span>
+                        </div>
+                    </div>
+
+                    <!-- 密码 -->
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">密码 <span
+                                class="text-primary">*</span></label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" id="password"
+                                class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg input-focus"
+                                placeholder="请输入密码" required="">
+                            <button type="button" id="toggle-password"
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-primary transition-colors">
+                                <i class="fa fa-eye-slash"></i>
+                            </button>
+                            <span id="password-error" class="text-red-500 text-xs mt-1 hidden block">请输入密码</span>
+                        </div>
+                    </div>
+
+                    <!-- 仅保留忘记密码链接 -->
+                    <div class="flex items-center justify-end">
+                        <a href="#" class="text-sm text-primary hover:text-primary/80 transition-colors">
+                            忘记密码?
+                        </a>
+                    </div>
+
+                    <!-- 登录按钮 -->
+                    <div>
+                        <button type="submit" id="login-button"
+                            class="w-full py-3 btn-primary flex items-center justify-center">
+                            <i class="fa fa-sign-in mr-2"></i>
+                            <span>登录</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 分隔线 -->
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-200"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">安全提示</span>
+                    </div>
+                </div>
+
+                <!-- 安全提示 -->
+                <div class="bg-primary/5 rounded-lg p-4 text-sm text-gray-600">
+                    <div class="flex items-start">
+                        <i class="fa fa-info-circle text-primary mt-0.5 mr-2"></i>
+                        <p>仅管理员可登录此系统。如非管理员，请返回<a href="/" class="text-primary hover:underline">首页</a>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="absolute bottom-0 left-0 right-0 py-4 text-center text-gray-500 text-sm">
+        <p>© 2025 新四军军部旧址纪念馆. 保留所有权利.</p>
+    </footer>
+
+    <!-- 登录成功提示 -->
+    <div id="success-toast"
+        class="fixed top-8 right-8 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full opacity-0 transition-all duration-500 flex items-center z-50">
+        <i class="fa fa-check-circle mr-2"></i>
+        <span>登录成功，正在跳转...</span>
+    </div>
+
+    <!-- 错误提示 -->
+    <div id="error-toast"
+        class="fixed top-8 right-8 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full opacity-0 transition-all duration-500 flex items-center z-50">
+        <i class="fa fa-exclamation-circle mr-2"></i>
+        <span>登录失败，请检查账号密码</span>
+    </div>
+
+    <script>
+        // DOM元素
+        const loginForm = document.getElementById('login-form');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const togglePasswordBtn = document.getElementById('toggle-password');
+        const loginButton = document.getElementById('login-button');
+        const usernameError = document.getElementById('username-error');
+        const passwordError = document.getElementById('password-error');
+        const successToast = document.getElementById('success-toast');
+        const errorToast = document.getElementById('error-toast');
+        const loadingOverlay = document.getElementById('loading-overlay');
+
+        // API基础URL
+        const API_BASE_URL = '';
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 为输入框添加键盘事件
+            usernameInput.addEventListener('input', () => validateField(usernameInput, usernameError, '请输入管理员账号'));
+            passwordInput.addEventListener('input', () => validateField(passwordInput, passwordError, '请输入密码'));
+        });
+
+        // 切换密码可见性
+        togglePasswordBtn.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // 切换图标
+            const icon = togglePasswordBtn.querySelector('i');
+            if (type === 'password') {
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // 表单提交 - 先验证登录，获取密钥，然后将密钥放入后续请求头
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // 验证表单
+            const isUsernameValid = validateField(usernameInput, usernameError, '请输入管理员账号');
+            const isPasswordValid = validateField(passwordInput, passwordError, '请输入密码');
+
+            if (isUsernameValid && isPasswordValid) {
+                // 显示加载状态
+                loadingOverlay.classList.remove('hidden');
+                loginButton.disabled = true;
+                loginButton.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i><span>登录验证中...</span>';
+
+                // 准备登录数据
+                const loginData = {
+                    username: usernameInput.value.trim(),
+                    password: passwordInput.value.trim()
+                };
+
+                // 第一步：发送登录请求进行验证
+                fetch(`${API_BASE_URL}/admin/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(loginData),
+                    credentials: 'include'
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.json().then(err => {
+                                throw new Error(err.message || `登录失败 (${response.status})`);
+                            });
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('登录中：', data.code, data.data.token);
+                        // 登录成功后获取密钥
+                        if (data.code && data.data.token) {
+                            // 存储Token到localStorage，供后续请求使用
+                            const authToken = data.data.token;
+                            localStorage.setItem('adminToken', authToken);
+                            console.log('管理员Token已保存:', authToken);
+
+                            showSuccessToast('登录成功，正在跳转...');
+                            setTimeout(() => {
+                                window.location.href = '/admin-panel2';
+                            }, 1000);
+
+                            // 第二步：使用获取到的密钥发送后续请求
+                            // return fetch(`${API_BASE_URL}/admin-panel2`, {
+                            //     method: 'GET',
+                            //     headers: {
+                            //         // 'Accept': 'application/json',
+                            //         'Authorization': authToken  // 将密钥放入请求头
+                            //     },
+                            //     credentials: 'include'
+                            // });
+                        } else {
+                            throw new Error(data.msg || '登录失败，未获取到访问密钥');
+                        }
+                    }
+                    )
+                    // .then(response => {
+                    //     if (!response.ok) {
+                    //         throw new Error(`获取权限失败 (${response.status})`);
+                    //     }
+                    //     return response.json();
+                    // })
+                    // .then(permissionsData => {
+                    //     // 权限获取成功，跳转到管理后台
+                    //     setTimeout(() => {
+                    //         window.location.href = '/admin-panel2';
+                    //     }, 1000);
+                    // })
+                    .catch(error => {
+                        console.error('登录过程错误:', error);
+                        showErrorToast(error.message || '登录失败，请检查账号密码或重试');
+                    })
+                    .finally(() => {
+                        // 无论成功失败，都隐藏加载状态并恢复按钮
+                        loadingOverlay.classList.add('hidden');
+                        loginButton.disabled = false;
+                        loginButton.innerHTML = '<i class="fa fa-sign-in mr-2"></i><span>登录</span>';
+                    });
+            }
+        });
+
+        // 验证字段
+        function validateField(input, errorElement, message) {
+            const value = input.value.trim();
+            if (!value) {
+                errorElement.textContent = message;
+                errorElement.classList.remove('hidden');
+                input.classList.add('border-red-500');
+                input.classList.remove('border-gray-300');
+                return false;
+            } else {
+                errorElement.classList.add('hidden');
+                input.classList.remove('border-red-500');
+                input.classList.add('border-gray-300');
+                return true;
+            }
+        }
+
+        // 显示成功提示
+        function showSuccessToast(message) {
+            successToast.querySelector('span').textContent = message;
+            successToast.classList.remove('translate-x-full', 'opacity-0');
+            successToast.classList.add('translate-x-0', 'opacity-100');
+        }
+
+        // 显示错误提示
+        function showErrorToast(message) {
+            errorToast.querySelector('span').textContent = message;
+            errorToastToast.classList.remove('translate-x-full', 'opacity-0');
+            errorToast.classList.add('translate-x-0', 'opacity-100');
+
+            // 3秒后自动隐藏
+            setTimeout(() => {
+                errorToast.classList.remove('translate-x-0', 'opacity-100');
+                errorToastToast.classList.add('translate-x-full', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+.container1 {
+    width: 200px;
+    display: flex;
+    margin-top: 50px;
+    margin-left: 100px;
+    font-size: 20px;
+}
+
+.container1 .text {
+    cursor: pointer;
+    color: black;
+    align-items: center;
+    text-align: center;
+    vertical-align: middle;
+
+}
+
+.container1 .text.hovered {
+    color: #B08840;
+}
+
+.container1 .text.clicked {
+    color: #B08840;
+}
+
+.container1 .text1 {
+    color: #AD1717;
+    align-items: center;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.container2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 20px;
+    max-width: 100%;
+    /* 限制最大宽度 */
+}
+
+.container2 .content1 {
+    display: grid;
+    padding: 100px;
+    width: 50px;
+    height: 50px;
+}
+
+.close-button:hover {
+    color: #B08840;
+}
+
+.container2 .content2 {
+    flex: 1;
+    margin-top: 30px;
+    margin-right: 100px;
+    margin-left: 50px;
+}
+
+.content2 p {
+    margin-top: 30px;
+    font-size: 16px;
+    letter-spacing: 0.3em;
+    text-indent: 2em;
+}
+
+.content2 img {
+    margin-left: 0px;
+    /*justify-items: center;*/
+
+}
+
+.content2 h3 {
+    letter-spacing: 0.8em;
+    margin-left: -180px;
+}
+
+.content3 {
+    margin-top: 50px;
+    height: 800px;
+    border: 1px solid #AD1717;
+    opacity: 0.5;
+    /*透明度*/
+}

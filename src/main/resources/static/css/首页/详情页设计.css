@@ -1,0 +1,77 @@
+.box {
+    margin: 50px auto;
+
+    width: 1200px;
+    /* height: 900px; */
+
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    /* box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); */
+}
+
+.box::before,
+.box::after {
+    content: '';
+    display: block;
+}
+
+.box::after {
+    clear: both;
+}
+
+.title {
+    margin: 50px 0;
+
+    width: 100%;
+    height: 60px;
+    /* background-color: pink; */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+    font-size: 30px;
+    font-family: 宋体;
+    line-height: 40px;
+
+    text-align: center;
+}
+
+.introduction {
+    padding-top: 30px;
+
+    /* width: 300px; */
+    height: 50px;
+    /* background-color: pink; */
+
+    /* font-size: 20px; */
+    font-family: 宋体;
+
+}
+
+.exhibit-photo {
+    margin: 40px auto;
+    width: 600px;
+    height: 337px;
+    /* background-color: skyblue; */
+    overflow: hidden;
+}
+
+.exhibit-photo img {
+    width: 100%;
+    height: auto;
+}
+
+.content p {
+    box-sizing: border-box;
+    margin-top: 0px;
+    margin-bottom: 10px;
+    padding: 0px 0px 25px;
+    text-indent: 2em;
+    line-height: 2;
+    color: rgb(51, 51, 51);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    white-space: normal;
+    background-color: rgb(255, 255, 255);
+}
+
+.content p span {
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}

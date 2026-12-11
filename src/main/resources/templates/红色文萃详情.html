@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>红色文萃详情</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // 深红色作为主色调
+                        secondary: '#1A365D', // 深蓝色作为辅助色
+                        neutral: '#F7FAFC', // 浅色背景
+                        primaryDark: '#6B0000', // 更深的红色
+                        primaryLight: '#A52A2A', // 更浅的红色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .nav-active {
+                color: #8B0000;
+                font-weight: 600;
+                border-bottom: 2px solid #8B0000;
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral font-sans text-gray-800 min-h-screen flex flex-col">
+<!-- 顶部导航 -->
+<header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+        <a th:href="@{/}" class="flex items-center space-x-2">
+            <img th:src="@{/images/馆徽.png}" alt="新四军军部旧址纪念馆馆徽" class="h-12 w-auto object-contain">
+            <span class="text-primary font-bold text-xl hidden sm:inline-block">新四军军部旧址纪念馆</span>
+        </a>
+        <nav class="hidden md:flex items-center space-x-6">
+            <a href="/" class="text-gray-700 hover:text-primary transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-primary">首页</a>
+            <a href="/li-shi-yan-ge" class="text-gray-700 hover:text-primary transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-primary">本馆概况</a>
+            <a href="/user/list-zixun" class="text-gray-700 hover:text-primary transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-primary">咨讯动态</a>
+            <a href="/jiao-yu-huo-dong" class="text-primary font-medium py-2 border-b-2 border-primary">教育活动</a>
+            <a href="/xuan-chuan-ying-xiang" class="text-gray-700 hover:text-primary transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-primary">宣传影像</a>
+            <a href="/zai-xian-liu-yan" class="text-gray-700 hover:text-primary transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-primary">在线留言</a>
+            <a href="/dao-hang-ye" class="text-gray-700 hover:text-primary transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-primary">导航地图</a>
+            <a href="/admin-panel" class="text-gray-700 hover:text-primary transition-colors duration-200 py-2 border-b-2 border-transparent hover:border-primary">管理员界面</a>
+        </nav>
+        <button class="md:hidden text-gray-700 focus:outline-none">
+            <i class="fa fa-bars text-xl"></i>
+        </button>
+    </div>
+</header>
+
+<!-- 主要内容 -->
+<main class="flex-grow container mx-auto px-4 py-8 md:py-12">
+    <div class="max-w-4xl mx-auto">
+        <!-- 返回按钮 -->
+        <div class="mb-6">
+            <a th:href="@{/user/political-notice}" class="inline-flex items-center text-secondary hover:text-primary transition-colors duration-200">
+                <i class="fa fa-arrow-left mr-2"></i>
+                <span>返回活动列表</span>
+            </a>
+        </div>
+
+        <!-- 错误提示 -->
+        <div th:if="${error}" class="bg-red-50 border-l-4 border-red-400 text-red-700 p-4 mb-6 rounded">
+            <p th:text="${error}"></p>
+        </div>
+
+        <!-- 活动内容 -->
+        <div th:if="${article}" class="bg-white rounded-xl overflow-hidden card-shadow transition-all duration-300 hover:shadow-xl">
+            <!-- 标题部分 -->
+            <div class="p-6 md:p-8">
+                <h1 th:text="${article.title}" class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary text-center mb-6 text-shadow">
+                    活动标题将显示在这里
+                </h1>
+
+                <!-- 图片部分 -->
+                <div class="relative overflow-hidden rounded-lg mb-8 transform transition-all duration-500 hover:scale-[1.01]">
+                    <img th:src="@{${article.image}}" th:alt="${article.title}"
+                         class="w-full h-auto object-cover rounded-lg shadow-md"
+                         style="max-height: 500px; margin: 0 auto; display: block;">
+                </div>
+
+                <!-- 内容部分 -->
+                <div class="prose max-w-none">
+                    <p th:text="${article.description}" class="text-gray-700 leading-relaxed text-lg mb-6">
+                        活动内容将显示在这里。这是一个示例文本，实际内容将从后端获取并显示在这个区域。
+                    </p>
+                </div>
+
+                <!-- 日期部分 -->
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <div class="flex items-center text-gray-500">
+                        <i class="fa fa-calendar-o mr-2"></i>
+                        <time th:text="${#temporals.format(article.createTime, 'yyyy/MM/dd')}" class="text-sm">
+                            2024/01/01
+                        </time>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- 页脚 -->
+<footer class="bg-primary text-white py-8 mt-12">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-lg font-semibold mb-4">新四军军部旧址纪念馆</h3>
+                <p class="text-gray-300 text-sm">
+                    安徽师范大学
+                </p>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">联系我们</h3>
+                <p class="text-gray-300 text-sm">
+                    <i class="fa fa-map-marker mr-2"></i> 地址：安徽省芜湖市九华中路271号
+                </p>
+                <p class="text-gray-300 text-sm mt-2">
+                    <i class="fa fa-phone mr-2"></i> 电话：0553-3869306
+                </p>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">关注我们</h3>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">
+                        <i class="fa fa-weibo text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">
+                        <i class="fa fa-youtube-play text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 pt-6 text-center text-gray-400 text-sm">
+            <p>© 2024 新四军军部旧址纪念馆. 保留所有权利.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- 平滑滚动 -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+</body>
+</html>

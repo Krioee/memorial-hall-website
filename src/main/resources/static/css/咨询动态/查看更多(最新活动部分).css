@@ -1,0 +1,266 @@
+/* 通用样式 */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: #af0e0e;
+    padding: 2px 0;
+    display: flex;
+    /*元素平均分配空间*/
+    justify-content: space-between;
+    /*上下居中*/
+    align-items: center;
+    /*位置相对固定*/
+    position: relative;
+    /*z-index: 10;*/
+}
+/*导航栏，左边logo*/
+.x-front {
+    margin-top: 2px;
+    display: flex;
+    /*前缀没有*/
+    list-style: none;
+    margin-left: 30px;
+}
+.x-front img{
+    width: 70px;
+}
+.x-front ul li {
+    margin: 0 -30px;
+    list-style: none;
+    text-align: center;
+}
+.x-front ul li a {
+    text-decoration: none;
+    font-size: 1.20em;
+    color: white;
+    font-family: 华文新魏, Arial, sans-serif ;
+}
+/*导航栏，右边文字*/
+nav {
+    margin-right: 30px;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-family: 华文中宋, Arial, sans-serif;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 18px;
+}
+
+nav a:hover{
+    color: #fcd854;
+
+    /*background:#570d02;*/
+    display: block;
+}
+
+/* 主要内容样式 */
+main .theme {
+    margin-top: 0;
+    width: 100%;
+    height: 660px;
+}
+
+main .box {
+    margin-top: -4px;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 770px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    /*background-color: #AD1717;*/
+    height: 1000px;
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 20px; /* 减少 padding 间距 */
+    background-color: white;
+}
+
+.event {
+    background: #AD1717;
+    border: 1px solid #ddd;
+    margin: 20px; /* 减少 margin 间距 */
+    width: 30%; /* 调整宽度以适应减少的间距 */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s; /* 添加动画效果 */
+}
+
+.event:hover {
+    transform: scale(1.05); /* 悬停放大效果 */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* 悬停阴影效果 */
+}
+
+.event img {
+    width: 100%;
+    height: auto;
+}
+
+.event-info {
+    padding: 10px;
+}
+
+.event-info h3 {
+    font-size: 1.4em;
+    margin: 0;
+    padding: 0;
+    font-family: 楷体, KaiTi, serif;
+    color: white;
+}
+
+.event-info .date {
+    color: white;
+    font-size: 0.9em;
+}
+
+.event-info p {
+    font-size: 0.9em;
+    color: white;
+}
+.event-info a {
+    text-decoration: none !important;
+    color: inherit; /* 保持链接文字颜色与默认一致 */
+}
+
+
+.body-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: #f1f1f1;
+}
+
+.box_big {
+    display: inline-block;
+    margin-right: 0;
+    width: 100%;
+    background-color: #fff;
+    overflow: hidden;
+    /* 清除浮动 */
+}
+
+.box_big::after {
+    content: '';
+    display: block;
+}
+
+.box_big::after {
+    clear: both;
+}
+
+.box_big .guide {
+    margin-bottom: 0;
+    padding-top: 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+}
+
+.box_big .guide a {
+    color: #262626;
+    text-decoration: none;
+    font-size: 16px; /* 设置链接的字体大小为16像素 */
+}
+
+.fullscreen-container {
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+    background-color: #f4f4f4;
+    padding: 20px;
+    width: 80%;
+    height: 95%;
+    /*vertical-align: center;*/
+    box-sizing: border-box;
+    border: 2px solid #ccc; /* 添加边框 */
+    margin: 40px auto; /* 自动左右居中 */
+}
+
+.fullscreen-text {
+    text-indent: 2em;
+}
+
+.fullscreen-text h1 {
+    text-align: center;
+    font-size: 3em;
+    margin-bottom: 20px;
+    font-family: 华文楷体, KaiTi, serif
+}
+
+.fullscreen-text h2 {
+    font-size: 1em;
+    margin-bottom: 20px;
+    text-align:right;
+    font-family: 楷体, KaiTi, serif;
+}
+
+.fullscreen-text span {
+    display: block; /* 确保时间文本以块级元素显示 */
+    text-align: center; /* 让时间文本居中显示 */
+    font-size: 1.5em;
+    font-family: 华文楷体, KaiTi, serif;
+    margin-bottom: 10px; /* 可选：添加底部间距 */
+}
+
+.fullscreen-text p {
+    font-size: 1.5em;
+    line-height: 1.6;
+    font-family: 华文楷体, KaiTi, serif;
+    max-width: calc(100% - 40px); /* 减去容器的 padding */
+    margin: 0 auto; /* 居中显示 */
+    overflow: hidden; /* 避免文字溢出 */
+}
+
+
+.fullscreen-container img {
+    width: 400px;
+    height: 300px;
+    display: block; /* 让图片以块级元素显示 */
+    margin: 20px auto; /* 使用 margin 属性自动居中图片 */
+}
+main {
+    background-color: #AD1717;
+    padding-bottom: 20px;
+}
+
+/*底部*/
+footer {
+    background: #AD1717;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    /*position: fixed;*/
+    bottom: 0;
+    margin-top: 50px;
+    width: 100%;
+}
